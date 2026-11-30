@@ -10,6 +10,7 @@ import Testimonials from '@/components/Testimonials';
 import mediaWaitlistService from "@/services/mediaWaitlistService";
 import Toast from "../components/Toast";
 import PortfolioPopup from '../components/PortfolioPopup';
+import ChristmasCampaignModal from '../components/ChristmasCampaignModal';
 import Popup from '@/components/Popup';
 import HintCard from './TreasureHunt/HintCard';
 import { startTreasureHunt, startTreasureHuntTimer } from "../utils/treasureHunt";
@@ -896,6 +897,7 @@ export const Home = () => {
         canonicalUrl="https://www.socialbureau.in"
       />
       {/* <Popup/> */}
+      <ChristmasCampaignModal />
       <SchemaMarkup data={homepageSchemas} />
       <StudentTicker />
 
