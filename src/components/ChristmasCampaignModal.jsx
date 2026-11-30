@@ -33,7 +33,7 @@ export default function ChristmasCampaignModal() {
         <X size={20} />
       </button>
       <a
-        href="https://christmas-campaign.onrender.com/"
+        href="https://secretsanta.socialbureau.in/"
         aria-label="Join the SocialBureau Santa campaign and win prizes every day"
         className="block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
