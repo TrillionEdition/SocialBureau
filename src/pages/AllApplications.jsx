@@ -58,7 +58,7 @@ const AllApplications = () => {
       toast.success(`Status updated to ${newStatus}`);
       setApplications(prev => prev.map(app => app._id === id ? { ...app, status: newStatus } : app));
     } catch (err) {
-      toast.error("Failed to update status");
+      toast.error(err.response?.data?.message || "Failed to update status");
     } finally {
       setProcessingId(null);
     }

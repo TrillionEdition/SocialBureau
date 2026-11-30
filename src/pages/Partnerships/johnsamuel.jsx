@@ -6,7 +6,6 @@ import {
   useSpring,
   AnimatePresence,
 } from "framer-motion";
-import { useLenis } from "@studio-freight/react-lenis";
 import {
   ArrowRight,
   Heart,
