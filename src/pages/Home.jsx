@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring, useInView, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import Seo from "../components/Seo";
 import SchemaMarkup from "../components/SchemaMarkup";
@@ -10,7 +10,6 @@ import Testimonials from '@/components/Testimonials';
 import mediaWaitlistService from "@/services/mediaWaitlistService";
 import Toast from "../components/Toast";
 import PortfolioPopup from '../components/PortfolioPopup';
-import ChristmasCampaignModal from '../components/ChristmasCampaignModal';
 import Popup from '@/components/Popup';
 import HintCard from './TreasureHunt/HintCard';
 import { startTreasureHunt, startTreasureHuntTimer } from "../utils/treasureHunt";
@@ -773,6 +772,7 @@ const row3 = TV_CHANNELS.filter((_, i) => i % 3 === 2);
 
 export const Home = () => {
   const { hash, key } = useLocation();
+  const navigate = useNavigate();
   const lenis = useLenis();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activePoster, setActivePoster] = useState(null);
@@ -897,7 +897,6 @@ export const Home = () => {
         canonicalUrl="https://www.socialbureau.in"
       />
       {/* <Popup/> */}
-      <ChristmasCampaignModal />
       <SchemaMarkup data={homepageSchemas} />
       <StudentTicker />
 
@@ -966,6 +965,30 @@ export const Home = () => {
   </a>
 </section> */}
 <LogoMarquee />
+
+      {/* ---- BANNER SECTION ---- */}
+      <section className="w-full bg-white py-2 sm:py-3 cursor-pointer hover:opacity-90 transition-opacity" onClick={() => window.open('https://secretsanta.socialbureau.in/', '_blank')}>
+        {/* Mobile Banner */}
+        <div className="sm:hidden">
+          <img
+            src="/assets/SocialBureauSSSww.webp"
+            alt="Mobile Banner"
+            className="w-full h-auto object-contain"
+            style={{ maxHeight: "100px" }}
+          />
+        </div>
+
+        {/* Desktop Banner */}
+        <div className="hidden sm:block">
+          <img
+            src="/assets/SocialBureauSSS.webp"
+            alt="Desktop Banner"
+            className="w-full h-auto "
+            style={{ maxHeight: "300px" }}
+          />
+        </div>
+      </section>
+
       {/* ---- HERO SECTION ---- */}
       <section className="min-h-screen flex flex-col justify-center pt-2 sm:pt-20 relative overflow-hidden">
         {/* Hero Background Gradient Mesh */}
