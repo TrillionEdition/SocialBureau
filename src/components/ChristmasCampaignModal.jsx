@@ -38,7 +38,7 @@ export default function ChristmasCampaignModal() {
         className="block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         <img
-          src="/assets/home/christmas-campaign.png"
+          src="/assets/SocialBureauSS.png"
           alt=""
           className="block h-auto w-[260px] max-h-[calc(100dvh-64px)] max-w-[calc(100vw-64px)] object-contain"
         />
