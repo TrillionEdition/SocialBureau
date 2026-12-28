@@ -581,7 +581,28 @@ export default function BlogDetail() {
     [post?.content]
   );
 
-  if (isLoading || (!post && !error)) {
+  const overrideFallback = useMemo(() => {
+    const override = getBlogContentOverride(slug);
+    if (!override) return null;
+    return applyBlogContentOverride({
+      slug,
+      title: override.title,
+      excerpt: override.excerpt,
+      content: override.content,
+      keywords: override.keywords,
+      authorName: "SocialBureau",
+      category: "Marketing",
+      publishedAt: override.dateModified,
+      createdAt: override.dateModified,
+      updatedAt: override.dateModified,
+    });
+  }, [slug]);
+
+  if (!post && error && overrideFallback) {
+    setPost(overrideFallback);
+  }
+
+  if (isLoading || (!post && !error) || (!post && error && overrideFallback)) {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center font-sans">
       <div className="text-gray-600 text-xl">Loading...</div>

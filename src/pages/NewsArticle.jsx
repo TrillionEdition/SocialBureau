@@ -60,7 +60,7 @@ export default function NewsArticle() {
 
         {article.image && (
           <img
-            src={article.image}
+            src={article.imageSrc || article.image}
             alt={article.imageAlt || article.title}
             className="w-full rounded-2xl mb-10 border border-[#E6E6EA] bg-[#F5F5F7] object-contain max-h-80"
           />

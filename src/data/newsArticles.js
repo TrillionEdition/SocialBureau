@@ -15,6 +15,7 @@ export const NEWS_ARTICLES = [
     author: "SocialBureau Editorial",
     category: "Meta Ads",
     image: "https://www.socialbureau.in/assets/socialbureau.png",
+    imageSrc: "/assets/socialbureau.png",
     imageAlt: "SocialBureau",
     body: [
       {
@@ -62,6 +63,7 @@ export const NEWS_ARTICLES = [
     author: "SocialBureau Editorial",
     category: "Measurement",
     image: "https://www.socialbureau.in/assets/socialbureau.png",
+    imageSrc: "/assets/socialbureau.png",
     imageAlt: "SocialBureau",
     body: [
       {
@@ -109,6 +111,7 @@ export const NEWS_ARTICLES = [
     author: "SocialBureau Editorial",
     category: "Search",
     image: "https://www.socialbureau.in/assets/socialbureau.png",
+    imageSrc: "/assets/socialbureau.png",
     imageAlt: "SocialBureau",
     body: [
       {
@@ -156,6 +159,7 @@ export const NEWS_ARTICLES = [
     author: "SocialBureau Editorial",
     category: "AI Marketing",
     image: "https://www.socialbureau.in/assets/socialbureau.png",
+    imageSrc: "/assets/socialbureau.png",
     imageAlt: "SocialBureau",
     body: [
       {
