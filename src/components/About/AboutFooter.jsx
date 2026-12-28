@@ -203,6 +203,11 @@ const AboutFooter = () => {
           </h3>
           <p className="text-[16px] sm:text-[18px] md:text-[22px] text-white/60 mb-10 sm:mb-16 leading-[1.6] max-w-2xl mx-auto">
             Partner with a team that turns data into decisions and decisions into growth.
+            Explore our{" "}
+            <a href="/performance-marketing-agency-in-kochi" className="underline text-white">
+              performance marketing agency in Kochi
+            </a>
+            .
           </p>
           <a href="/contact">
             <button className="bg-[#8D0F16] text-white px-10 sm:px-16 py-4 sm:py-6 rounded-full text-[14px] sm:text-[16px] md:text-[18px] font-bold hover:bg-white hover:text-[#8D0F16] transition-all transform hover:scale-110 shadow-[0_0_40px_rgba(156,31,30,0.4)] uppercase tracking-widest">

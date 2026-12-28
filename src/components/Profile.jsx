@@ -9,6 +9,7 @@ import {
     getUserSavedJobsAPI
 } from '@/services/userServices';
 import { getUserData, setUserData as setLocalUserData } from '@/utils/authUtils';
+import Seo from './Seo';
 
 const ProfilePage = () => {
     const [isEditing, setIsEditing] = useState(false);
@@ -115,6 +116,13 @@ const ProfilePage = () => {
 
     return (
         <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-indigo-100">
+            <Seo
+                title="Profile | SocialBureau"
+                description="Manage your SocialBureau profile."
+                canonicalUrl="https://www.socialbureau.in/profile"
+                url="https://www.socialbureau.in/profile"
+                noindex
+            />
             {/* Minimal Header */}
             <div className="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
                 <div className="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">

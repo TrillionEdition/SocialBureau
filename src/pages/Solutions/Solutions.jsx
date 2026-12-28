@@ -797,9 +797,9 @@ const TOOL_SEO = {
     ],
   },
   "images-to-pdf": {
-    title: "Convert Images to PDF Online Free – Combine Photos into PDF | SocialBureau",
+    title: "Image to PDF Converter Free – Convert JPG, PNG & WEBP to PDF | SocialBureau",
     h1: "Convert Images to PDF Online",
-    description: "Combine multiple images into a single PDF online for free. Upload JPG, PNG, or WEBP files and download your PDF instantly. No registration required.",
+    description: "Convert images to PDF online for free. Upload JPG, PNG, or WEBP files, combine them into one PDF, and download instantly. No signup and no watermark.",
     keywords: "convert images to pdf, jpg to pdf, png to pdf, combine photos to pdf, image to pdf converter, create pdf from images, online image to pdf, compile jpg to pdf, make pdf from png, multi image to pdf, free image to pdf converter",
     body: [
       "Convert Images to PDF Online compiles multiple image files into a single, shareable PDF document in seconds. Upload your JPG, PNG, BMP, or WEBP images, and the tool will arrange them one per page into a clean, standard PDF file.",
@@ -1205,7 +1205,8 @@ const TOOL_SEO = {
 };
 
 export default function Solutions() {
-  const { toolUrl } = useParams();
+  const { toolUrl: rawToolUrl } = useParams();
+  const toolUrl = rawToolUrl === "image-to-pdf" ? "images-to-pdf" : rawToolUrl;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -2014,7 +2015,7 @@ export default function Solutions() {
         <meta 
           property="og:url" 
           content={isWorkspaceMode 
-            ? `https://www.socialbureau.in/${currentCategory.urlPrefix}/${currentTool?.urlSlug}` 
+            ? `https://www.socialbureau.in/${currentCategory.urlPrefix}/${rawToolUrl === "image-to-pdf" ? "images-to-pdf" : currentTool?.urlSlug}` 
             : `https://www.socialbureau.in/${pathCategory === "all" ? "solutions" : currentCategory.urlPrefix}`
           } 
         />
@@ -2029,7 +2030,7 @@ export default function Solutions() {
         <link 
           rel="canonical" 
           href={isWorkspaceMode 
-            ? `https://www.socialbureau.in/${currentCategory.urlPrefix}/${currentTool?.urlSlug}` 
+            ? `https://www.socialbureau.in/${currentCategory.urlPrefix}/${rawToolUrl === "image-to-pdf" ? "images-to-pdf" : currentTool?.urlSlug}` 
             : `https://www.socialbureau.in/${pathCategory === "all" ? "solutions" : currentCategory.urlPrefix}`
           } 
         />

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Seo from './Seo';
+import { Link } from 'react-router-dom';
 
 
 const PerformanceMarketing = () => {
@@ -297,8 +298,8 @@ const PerformanceMarketing = () => {
     return (
         <div className="font-['Outfit',_sans-serif] bg-white text-[#1d1d1f] overflow-x-hidden antialiased">
             <Seo
-                title="Performance Marketing Agency in Kochi, Kerala | SocialBureau"
-                description="Drive measurable results with SocialBureau’s performance marketing. Boost conversions, optimize campaigns, and maximize ROI with data-driven strategies"
+                title="Performance Marketing Agency in Kochi | Google & Meta Ads | SocialBureau"
+                description="Work with a performance marketing agency in Kochi for Google Ads, Meta Ads, and conversion-focused campaigns. Clear reporting, tighter targeting, and measurable growth."
                 keywords="performance marketing agency, kochi, kerala, PPC, Google Ads, Meta Ads,PERFORMANCE MARKETING AGENCY IN KOCHI, PERFORMANCE MARKETING STRATEGY, PPC Management, ROI Driven Decision Making"
                 canonicalUrl="https://www.socialbureau.in/performance-marketing-agency-in-kochi"
                 url="https://www.socialbureau.in/performance-marketing-agency-in-kochi"
@@ -641,6 +642,38 @@ const PerformanceMarketing = () => {
                             </div>
                         ))}
                     </motion.div>
+                </div>
+            </section>
+
+            {/* Related services */}
+            <section className="py-20 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl md:text-4xl font-bold text-[#1d1d1f] mb-4">
+                        Related SocialBureau services
+                    </h2>
+                    <p className="text-gray-600 text-lg max-w-3xl mb-8 leading-relaxed">
+                        Performance campaigns work best when tracking, creative, and the website are aligned.
+                        Explore the related services and guides that support this work in Kochi.
+                    </p>
+                    <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {[
+                            { to: "/api-marketing-agency-in-kochi", label: "API Marketing in Kochi" },
+                            { to: "/content-marketing-agency-in-kochi", label: "Content Marketing in Kerala" },
+                            { to: "/adTech-marketing-agency-in-kochi", label: "AdTech Marketing in Kochi" },
+                            { to: "/web-development-agency-in-kochi", label: "Web Development in Kochi" },
+                            { to: "/blogs/campaign-vs-ad-set-vs-ad-understanding-metas-structure", label: "Meta campaign, ad set, and ad structure" },
+                            { to: "/contact", label: "Talk to the SocialBureau team" },
+                        ].map((item) => (
+                            <li key={item.to}>
+                                <Link
+                                    to={item.to}
+                                    className="block rounded-2xl border border-gray-200 px-5 py-4 font-semibold text-[#1d1d1f] hover:border-[#7E0A11] hover:text-[#7E0A11] transition-colors"
+                                >
+                                    {item.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 

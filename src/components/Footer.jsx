@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import AdSense from './AdSense';
 
 export default function Footer() {
  const footerSections = [
@@ -24,6 +23,7 @@ export default function Footer() {
       { label: "About Us", href: "/about" },
       { label: "Our Team", href: "/team" },
       { label: "Contact", href: "/contact" },
+      { label: "Advertise", href: "/advertise" },
     ],
   },
   {

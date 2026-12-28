@@ -9,6 +9,7 @@ import { BASE_URL } from "@/utils/urls";
 import { setUserData } from "@/utils/authUtils";
 import { registerUserAPI } from "@/services/userServices";
 import { setCsrfToken } from "@/utils/adminCsrf";
+import Seo from "@/components/Seo";
 import AdminMfaStep from "@/components/AdminMfaStep";
 import LoginOtpStep from "@/components/LoginOtpStep";
 
@@ -322,6 +323,13 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen w-full bg-black flex overflow-hidden">
+      <Seo
+        title="Login | SocialBureau"
+        description="Sign in to your SocialBureau account."
+        canonicalUrl="https://www.socialbureau.in/login"
+        url="https://www.socialbureau.in/login"
+        noindex
+      />
 
       {/* ── LEFT PANEL — auth form ───────────────────────────────── */}
       <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 sm:px-14 py-12 bg-black">

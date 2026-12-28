@@ -17,6 +17,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import CodeProtectedRoute from "./components/CodeProtectedRoute";
 import CookieConsent from "./components/CookieConsent";
 import RobotsControl from "./components/RobotsControl";
+import RouteSeo from "./components/RouteSeo";
+import AdSenseLoader from "./components/AdSenseLoader";
 // import AdsContainer from './components/AdsContainer';
 import { ToastContainer } from "react-toastify";
 import Partner1 from "./pages/Partnerships/johnsamuel";
@@ -63,6 +65,7 @@ const Blog = lazy(() =>
 const Contact = lazy(() =>
   import("./pages/Contact").then((module) => ({ default: module.Contact })),
 );
+const Advertise = lazy(() => import("./pages/Advertise"));
 const CompanyAchievements = lazy(() => import("./pages/CompanyAchievements"));
 const NotFound = lazy(() =>
   import("./pages/NotFound").then((module) => ({ default: module.NotFound })),
@@ -448,7 +451,10 @@ function App() {
           theme="dark"
         />
         <ConditionalNavbar />
+        <RouteSeo />
+        <AdSenseLoader />
         <RobotsControl />
+        <CookieConsent />
         <ConditionalChatbot />
         <BureauBuddy />
         <ScrollTop />
@@ -487,6 +493,7 @@ function App() {
               }
             />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/advertise" element={<Advertise />} />
             <Route path="/youtube-campaign" element={<CampaignBooking />} />
             <Route path="/client/campaigns" element={<ProtectedRoute><ClientCampaigns /></ProtectedRoute>} />
             <Route path="/client/campaigns/:campaignId/analytics" element={<ProtectedRoute><ClientCampaignAnalytics /></ProtectedRoute>} />

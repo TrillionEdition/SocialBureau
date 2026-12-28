@@ -236,12 +236,12 @@ export default function ContactSection() {
       {/* LEFT */}
       <div className="flex-1 flex flex-col gap-6">
 
-        <h2 className="text-3xl md:text-4xl font-semibold leading-tight">
+        <h1 className="text-3xl md:text-4xl font-semibold leading-tight">
           Let's Build What Your <br />
           <span className="text-[#ff0000]">
             Market's Been Waiting For
           </span>
-        </h2>
+        </h1>
 
         <div className="bg-[#ffffffc1] p-6 rounded-lg shadow-lg space-y-4">
           {/* Tab Switcher */}

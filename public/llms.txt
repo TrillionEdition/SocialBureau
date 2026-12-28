@@ -11,6 +11,7 @@ SocialBureau is a venture of Trillion Edition LLP. Its website provides informat
 - [Team](https://www.socialbureau.in/team): Meet the SocialBureau team.
 - [Our Work](https://www.socialbureau.in/our-works): Explore the company's work.
 - [Contact](https://www.socialbureau.in/contact): Contact the team about services.
+- [Advertise](https://www.socialbureau.in/advertise): Direct-sold advertising and sponsorship opportunities.
 - [Partnerships](https://www.socialbureau.in/partners): Explore partnership opportunities.
 
 ## Digital Marketing and Development Services

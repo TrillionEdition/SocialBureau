@@ -3,12 +3,20 @@ import { TeamSelector } from "./TeamSelector";
 import { FullRoster } from "./FullRoster";
 import { Podcast } from "./Podcast";
 import { CTA } from "./CTA";
+import Seo from "../../components/Seo";
 // TREASURE HUNT DISABLED: import TreasureHuntDiamond from "../../components/TreasureHuntDiamond";
 
 export const Team = () => {
   return (
     <div className="min-h-screen bg-brand-dark selection:bg-brand-pink selection:text-white">
+      <Seo
+        title="Meet the SocialBureau Team | Kochi Marketing Agency"
+        description="Meet the SocialBureau team in Kochi, Kerala — marketers, developers, and strategists behind API marketing, performance campaigns, and digital products."
+        canonicalUrl="https://www.socialbureau.in/team"
+        url="https://www.socialbureau.in/team"
+      />
       <main>
+        <h1 className="sr-only">Meet the SocialBureau Team</h1>
         <Hero />
         <TeamSelector />
         <FullRoster />

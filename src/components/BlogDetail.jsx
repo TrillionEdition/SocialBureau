@@ -10,6 +10,7 @@ const SchemaMarkup = lazy(() => import("./SchemaMarkup"));
 const Toast = lazy(() => import("./Toast"));
 import NewsArticleJsonLd from "./NewsArticleJsonLd";
 import { generateBlogPostingSchema } from "@/utils/schema";
+import { resolveBlogSeo } from "@/seo/blogSeoOverrides";
 import {
   FaWhatsapp,
   FaFacebookF,
@@ -628,8 +629,8 @@ if (!hasReadableBody) {
     <div className="min-h-screen bg-gray-50 font-sans">
       <Suspense fallback={null}>
         <Seo
-          title={post.seo?.title || post.title}
-          description={post.seo?.description || post.excerpt}
+          title={resolveBlogSeo(post).title}
+          description={resolveBlogSeo(post).description}
           keywords={post.keywords?.join(", ") || ""}
           image={post.image}
           url={`https://www.socialbureau.in/blogs/${post.slug}`}
