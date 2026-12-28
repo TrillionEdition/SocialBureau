@@ -3,6 +3,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getAllStaticRouteMeta } from "../src/seo/routeMeta.js";
 import { resolveBlogSeo } from "../src/seo/blogSeoOverrides.js";
+import { applyBlogContentOverride, getBlogContentOverride } from "../src/seo/blogContentOverrides.js";
+import { NEWS_ARTICLES } from "../src/data/newsArticles.js";
+import { SERVICE_PACKS } from "../src/data/servicePacks.js";
+import {
+  generateArticleSchema,
+  generateNewsArticleSchema,
+  generateNewsIndexSchema,
+  generateServicesPageSchema,
+} from "../src/utils/schema.js";
 import { ADSENSE_SCRIPT_SRC, SITE_URL, absoluteUrl } from "../src/seo/site.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +43,16 @@ function ensureAdSense(html) {
   return html.replace("</head>", `${tag}</head>`);
 }
 
+function injectJsonLd(html, data) {
+  if (!data) return html;
+  const payload = Array.isArray(data) ? data : [data];
+  const tags = payload
+    .filter(Boolean)
+    .map((entry) => `  <script type="application/ld+json">${JSON.stringify(entry)}</script>`)
+    .join("\n");
+  return html.replace("</head>", `${tags}\n</head>`);
+}
+
 function applyMeta(html, meta) {
   let next = html;
   next = upsertTag(next, /<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
@@ -63,6 +82,30 @@ function applyMeta(html, meta) {
     `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />`,
   );
 
+  if (meta.ogType) {
+    next = upsertTag(
+      next,
+      /<meta\s+property=["']og:type["'][^>]*>/i,
+      `<meta property="og:type" content="${escapeHtml(meta.ogType)}" />`,
+    );
+  }
+
+  if (meta.image) {
+    next = upsertTag(
+      next,
+      /<meta\s+property=["']og:image["'][^>]*>/i,
+      `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
+    );
+  }
+
+  if (meta.robots) {
+    next = upsertTag(
+      next,
+      /<meta\s+name=["']robots["'][^>]*>/i,
+      `<meta name="robots" content="${escapeHtml(meta.robots)}" />`,
+    );
+  }
+
   if (meta.noindex) {
     next = upsertTag(
       next,
@@ -71,6 +114,7 @@ function applyMeta(html, meta) {
     );
   }
 
+  next = injectJsonLd(next, meta.jsonLd);
   next = meta.adsense === false ? stripAdSense(next) : ensureAdSense(next);
   return next;
 }
@@ -111,7 +155,31 @@ async function mapPool(items, limit, mapper) {
   return results;
 }
 
+function blogShellMeta(post) {
+  const merged = applyBlogContentOverride(post);
+  const seo = resolveBlogSeo(merged);
+  const override = getBlogContentOverride(merged.slug);
+  return {
+    path: `/blogs/${merged.slug}`,
+    title: seo.title,
+    description: seo.description,
+    canonical: absoluteUrl(`/blogs/${merged.slug}`),
+    noindex: false,
+    adsense: true,
+    jsonLd: override
+      ? generateArticleSchema({
+          ...merged,
+          seo: { title: seo.title, description: seo.description },
+        })
+      : undefined,
+  };
+}
+
 async function loadBlogMeta() {
+  const overrideFallbacks = Object.keys(
+    (await import("../src/seo/blogContentOverrides.js")).BLOG_CONTENT_OVERRIDES,
+  ).map((slug) => blogShellMeta({ slug, title: slug, excerpt: "" }));
+
   try {
     const listPayload = await fetchJson(`${BLOG_API}?published=true&limit=250`);
     const posts = Array.isArray(listPayload?.data) ? listPayload.data : [];
@@ -120,37 +188,58 @@ async function loadBlogMeta() {
       try {
         const detail = await fetchJson(`${BLOG_API}/${encodeURIComponent(post.slug)}`);
         const full = detail?.data || detail?.blog || post;
-        const seo = resolveBlogSeo({ ...post, ...full, slug: post.slug });
-        return {
-          path: `/blogs/${post.slug}`,
-          title: seo.title,
-          description: seo.description,
-          canonical: absoluteUrl(`/blogs/${post.slug}`),
-          noindex: false,
-          adsense: true,
-        };
+        return blogShellMeta({ ...post, ...full, slug: post.slug });
       } catch {
-        const seo = resolveBlogSeo(post);
-        return {
-          path: `/blogs/${post.slug}`,
-          title: seo.title,
-          description: seo.description,
-          canonical: absoluteUrl(`/blogs/${post.slug}`),
-          noindex: false,
-          adsense: true,
-        };
+        return blogShellMeta(post);
       }
     });
-    return detailed.filter(Boolean);
+    return [...detailed.filter(Boolean), ...overrideFallbacks];
   } catch (error) {
     console.warn("prerender-meta: blog fetch failed, continuing with static routes only.", error.message);
-    return [];
+    return overrideFallbacks;
   }
+}
+
+function extraStaticMeta() {
+  const newsArticleMeta = NEWS_ARTICLES.map((article) => ({
+    path: `/news/${article.slug}`,
+    title: `${article.title} | SocialBureau News`,
+    description: article.description,
+    canonical: absoluteUrl(`/news/${article.slug}`),
+    noindex: false,
+    adsense: true,
+    ogType: "article",
+    image: article.image,
+    robots: "index, follow, max-image-preview:large",
+    jsonLd: generateNewsArticleSchema(article),
+  }));
+
+  return [
+    {
+      path: "/news",
+      title: "SocialBureau News | Digital Marketing, Ads & API Briefings",
+      description:
+        "Industry briefings from SocialBureau on Meta and Google Ads, API marketing, measurement, and AI marketing workflows.",
+      canonical: absoluteUrl("/news"),
+      adsense: true,
+      jsonLd: generateNewsIndexSchema(NEWS_ARTICLES),
+    },
+    {
+      path: "/services",
+      title: "Digital Services Storefront | Fixed-Price SEO, Content & Ad Packs | SocialBureau",
+      description:
+        "Order SocialBureau productized digital services in INR: technical SEO audit, monthly SEO blog and social pack, competitor ad teardown, and weekly SEO monitoring.",
+      canonical: absoluteUrl("/services"),
+      adsense: true,
+      jsonLd: generateServicesPageSchema(SERVICE_PACKS),
+    },
+    ...newsArticleMeta,
+  ];
 }
 
 async function main() {
   const template = await readFile(path.join(DIST_DIR, "index.html"), "utf8");
-  const routes = [...getAllStaticRouteMeta(), ...(await loadBlogMeta())];
+  const routes = [...extraStaticMeta(), ...getAllStaticRouteMeta(), ...(await loadBlogMeta())];
   const seen = new Set();
 
   for (const meta of routes) {

@@ -101,6 +101,10 @@ export default function Navbar() {
       title: "Marketing Services",
       items: [
         {
+          label: "Service Packs",
+          href: "/services",
+        },
+        {
           label: "Performance Marketing",
           href: "/performance-marketing-agency-in-kochi",
         },

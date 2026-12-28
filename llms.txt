@@ -12,6 +12,8 @@ SocialBureau is a venture of Trillion Edition LLP. Its website provides informat
 - [Our Work](https://www.socialbureau.in/our-works): Explore the company's work.
 - [Contact](https://www.socialbureau.in/contact): Contact the team about services.
 - [Advertise](https://www.socialbureau.in/advertise): Direct-sold advertising and sponsorship opportunities.
+- [Services](https://www.socialbureau.in/services): Fixed-price SEO, content, competitor-ad, and monitoring packs with INR checkout.
+- [News](https://www.socialbureau.in/news): Dated industry briefings on ads, measurement, API marketing, and AI workflows.
 - [Partnerships](https://www.socialbureau.in/partners): Explore partnership opportunities.
 
 ## Digital Marketing and Development Services
@@ -51,6 +53,14 @@ SocialBureau is a venture of Trillion Edition LLP. Its website provides informat
 - [Background Remover](https://www.socialbureau.in/image-tools/background-remover): Remove an image background in the browser.
 - [Word Counter](https://www.socialbureau.in/content-tools/word-counter): Count words, characters, sentences, and paragraphs.
 - [All Solutions](https://www.socialbureau.in/solutions): Browse the available tools.
+
+## News briefings
+
+- [News index](https://www.socialbureau.in/news): SocialBureau industry briefings.
+- [Meta campaign structure](https://www.socialbureau.in/news/meta-campaign-ad-set-ad-structure-for-cleaner-tests)
+- [Pixel and Conversions API](https://www.socialbureau.in/news/why-conversions-api-still-matters-with-meta-pixel)
+- [Google Discover and helpful content](https://www.socialbureau.in/news/google-discover-and-helpful-content-for-marketing-publishers)
+- [AI marketing workflows](https://www.socialbureau.in/news/ai-marketing-workflows-need-human-approval-and-api-hygiene)
 
 ## Resources and Careers
 

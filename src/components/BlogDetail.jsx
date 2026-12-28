@@ -9,8 +9,9 @@ const Seo = lazy(() => import("./Seo"));
 const SchemaMarkup = lazy(() => import("./SchemaMarkup"));
 const Toast = lazy(() => import("./Toast"));
 import NewsArticleJsonLd from "./NewsArticleJsonLd";
-import { generateBlogPostingSchema } from "@/utils/schema";
+import { generateArticleSchema, generateBlogPostingSchema } from "@/utils/schema";
 import { resolveBlogSeo } from "@/seo/blogSeoOverrides";
+import { applyBlogContentOverride, getBlogContentOverride } from "@/seo/blogContentOverrides";
 import {
   FaWhatsapp,
   FaFacebookF,
@@ -261,23 +262,38 @@ export default function BlogDetail() {
 
   //FIX #5: Better like handling with proper state sync
   useEffect(() => {
-    if (!backendData) return;
-
-    const blogData = backendData.data || backendData;
-    setPost(blogData);
-    setLikes(blogData.likedBy?.length || 0);
-    // Only set comments if they exist in the blog data, otherwise keep existing comments
-    if (blogData.comments) {
-      setComments(blogData.comments);
+    if (backendData) {
+      const blogData = applyBlogContentOverride(backendData.data || backendData);
+      setPost(blogData);
+      setLikes(blogData.likedBy?.length || 0);
+      if (blogData.comments) {
+        setComments(blogData.comments);
+      }
+      if (currentUser && blogData.likedBy && Array.isArray(blogData.likedBy)) {
+        const userLiked = blogData.likedBy.some(
+          userId => userId.toString() === currentUser.id.toString()
+        );
+        setIsLiked(userLiked);
+      }
+      return;
     }
 
-    if (currentUser && blogData.likedBy && Array.isArray(blogData.likedBy)) {
-      const userLiked = blogData.likedBy.some(
-        userId => userId.toString() === currentUser.id.toString()
-      );
-      setIsLiked(userLiked);
+    const override = getBlogContentOverride(slug);
+    if (error && override) {
+      setPost(applyBlogContentOverride({
+        slug,
+        title: override.title,
+        excerpt: override.excerpt,
+        content: override.content,
+        keywords: override.keywords,
+        authorName: "SocialBureau",
+        category: "Marketing",
+        publishedAt: override.dateModified,
+        createdAt: override.dateModified,
+        updatedAt: override.dateModified,
+      }));
     }
-  }, [backendData, currentUser]);
+  }, [backendData, currentUser, error, slug]);
 
   //FIX #1: Fetch comments helper and initial load
   const fetchComments = async () => {
@@ -573,7 +589,7 @@ export default function BlogDetail() {
   );
 }
 
-if (error || !post) {
+if (!post) {
   return <Navigate to="/404" replace />;
 }
 
@@ -636,7 +652,7 @@ if (!hasReadableBody) {
           url={`https://www.socialbureau.in/blogs/${post.slug}`}
           canonicalUrl={`https://www.socialbureau.in/blogs/${post.slug}`}
         />
-        <SchemaMarkup data={generateBlogPostingSchema(post)} />
+        <SchemaMarkup data={getBlogContentOverride(post.slug) ? generateArticleSchema(post) : generateBlogPostingSchema(post)} />
         <SchemaMarkup data={breadcrumbSchema} />
         {toast && (
           <Toast type={toast.type} message={toast.message} onClose={() => setToast(null)} />
