@@ -260,8 +260,8 @@ const ContentMarketing = () => {
     <div className="font-sans antialiased bg-white text-[#1d1d1f] overflow-x-hidden relative">
       <Seo
         title="Content Marketing Agency in Kerala | SocialBureau"
-        url="https://www.socialbureau.in/services//content-marketing-agency-in-kochi"
-        canonicalUrl="https://www.socialbureau.in/services//content-marketing-agency-in-kochi"
+        url="https://www.socialbureau.in/content-marketing-agency-in-kochi"
+        canonicalUrl="https://www.socialbureau.in/content-marketing-agency-in-kochi"
         description="Create compelling content with SocialBureau. Our content marketing strategies attract traffic, generate leads, and grow your brand"
         keywords="content marketing, seo writing, social media management, kerala, kochi,CONTENT MARKETING AGENCY IN KOCHI,CONTENT OPTIMISATION,CONTENT MARKETING STRATEGIES"
       />
@@ -844,6 +844,26 @@ const ContentMarketing = () => {
             Book a Strategy Call
             <ChevronRight className="w-5 h-5 ml-1" />
           </a>
+        </div>
+      </section>
+
+      <section className="py-16 px-6 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-semibold mb-4">Related services</h2>
+          <p className="text-gray-600 mb-6">
+            Content programs often support paid acquisition and conversion-focused websites.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <a href="/performance-marketing-agency-in-kochi" className="underline font-medium">
+              Performance marketing agency in Kochi
+            </a>
+            <a href="/web-development-agency-in-kochi" className="underline font-medium">
+              Web development in Kochi
+            </a>
+            <a href="/contact" className="underline font-medium">
+              Contact SocialBureau
+            </a>
+          </div>
         </div>
       </section>
 

@@ -982,6 +982,26 @@ Connect platforms, track ads, and boost ROI with data-driven solutions"
                 </motion.div>
             </section>
 
+            <section className="py-16 bg-white">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-4">Related services</h2>
+                    <p className="text-gray-600 mb-6">
+                        AdTech work often supports paid acquisition, tracking, and conversion-focused websites.
+                    </p>
+                    <div className="flex flex-wrap gap-4">
+                        <a href="/performance-marketing-agency-in-kochi" className="underline font-semibold">
+                            Performance marketing agency in Kochi
+                        </a>
+                        <a href="/api-marketing-agency-in-kochi" className="underline font-semibold">
+                            API marketing in Kochi
+                        </a>
+                        <a href="/contact" className="underline font-semibold">
+                            Contact SocialBureau
+                        </a>
+                    </div>
+                </div>
+            </section>
+
             {/* Scroll to Top Button */}
             <button
                 className={`fixed bottom-6 sm:bottom-8 right-6 sm:right-8 w-12 h-12 sm:w-14 sm:h-14 bg-[#7E0A11] text-white rounded-full flex items-center justify-center shadow-lg hover:bg-[#63080d] transition-all ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}

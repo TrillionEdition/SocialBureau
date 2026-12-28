@@ -509,6 +509,26 @@ const Niche = () => {
                 </div>
             </section>
 
+            <section className="py-16 bg-white">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-4">Related services</h2>
+                    <p className="text-gray-600 mb-6">
+                        Niche campaigns often pair with performance media and conversion-focused websites.
+                    </p>
+                    <div className="flex flex-wrap gap-4">
+                        <a href="/performance-marketing-agency-in-kochi" className="underline font-semibold">
+                            Performance marketing agency in Kochi
+                        </a>
+                        <a href="/content-marketing-agency-in-kochi" className="underline font-semibold">
+                            Content marketing in Kerala
+                        </a>
+                        <a href="/contact" className="underline font-semibold">
+                            Contact SocialBureau
+                        </a>
+                    </div>
+                </div>
+            </section>
+
             {/* CTA Section */}
             <section className="py-24 bg-[#1d1d1f]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

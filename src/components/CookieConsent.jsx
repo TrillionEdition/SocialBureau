@@ -38,10 +38,8 @@ export default function CookieConsent({ forceShow = false }) {
 
   useEffect(() => {
     const consent = localStorage.getItem("cookieConsent");
-    if (!consent) {
-      if (forceShow) {
-        setShowBanner(true);
-      }
+    if (!consent || forceShow) {
+      setShowBanner(true);
     } else {
       const savedPreferences = JSON.parse(consent);
       setPreferences(savedPreferences);
@@ -199,22 +197,30 @@ export default function CookieConsent({ forceShow = false }) {
                       Cookie Match?
                     </h3>
                     <p className="text-gray-400 text-sm leading-relaxed mb-8">
-                      We use cookies to make your experience special. Swipe
-                      right to accept all, or left to decline.
+                      We use cookies for essential site functions, analytics, and
+                      advertising. Accept all, decline optional cookies, or
+                      customize your choices.
                     </p>
 
-                    <div className="flex flex-col gap-4">
-                      <div className="flex justify-between items-center text-[10px] uppercase tracking-widest font-bold text-gray-500 border-t border-white/5 pt-6">
-                        <span>← Swipe left to decline</span>
-                        <span>Swipe right to agree →</span>
-                      </div>
-
+                    <div className="flex flex-col gap-3">
+                      <button
+                        onClick={handleAcceptAll}
+                        className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-2xl transition-colors"
+                      >
+                        Accept all
+                      </button>
+                      <button
+                        onClick={handleDeclineAll}
+                        className="w-full py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-2xl transition-colors"
+                      >
+                        Decline optional cookies
+                      </button>
                       <button
                         onClick={() => setShowSettings(true)}
                         className="flex items-center justify-center gap-2 text-xs text-gray-400 hover:text-white transition-colors py-2"
                       >
                         <Settings className="w-3 h-3" />
-                        Custom Settings
+                        Customize
                       </button>
                     </div>
                   </div>
@@ -237,6 +243,13 @@ export default function CookieConsent({ forceShow = false }) {
 
                 <p className="text-center text-white/30 text-[10px] mt-6">
                   Learn more in our{" "}
+                  <Link
+                    to="/cookie-policy"
+                    className="underline hover:text-white"
+                  >
+                    Cookie Policy
+                  </Link>
+                  {" · "}
                   <Link
                     to="/privacy-policy"
                     className="underline hover:text-white"

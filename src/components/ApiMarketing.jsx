@@ -16,6 +16,8 @@ import {
 import { Bar, Line, Doughnut } from 'react-chartjs-2';
 import AdChart from './AdChart';
 import apiLeadService from '@/services/apiLeadService';
+import Seo from './Seo';
+import { Link } from 'react-router-dom';
 // TREASURE HUNT DISABLED: import TreasureHuntDiamond from './TreasureHuntDiamond';
 
 // Register ChartJS components
@@ -227,6 +229,12 @@ const ApiMarketing = () => {
 
   return (
     <div className="font-['Syne'] bg-white text-[#080808] overflow-x-hidden selection:bg-[#C8102E] selection:text-white">
+      <Seo
+        title="API Marketing Agency in Kochi, Kerala | SocialBureau"
+        description="SocialBureau is an API marketing agency in Kochi helping brands automate distribution, tracking, and growth with API-led marketing systems."
+        canonicalUrl="https://www.socialbureau.in/api-marketing-agency-in-kochi"
+        url="https://www.socialbureau.in/api-marketing-agency-in-kochi"
+      />
       {/* Custom Global Styles Injection */}
       <style dangerouslySetInnerHTML={{
         __html: `
@@ -1376,6 +1384,26 @@ const ApiMarketing = () => {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">Related services</h2>
+          <p className="text-black/70 mb-6">
+            API marketing often works alongside paid acquisition and conversion-focused websites.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/performance-marketing-agency-in-kochi" className="underline font-semibold">
+              Performance marketing agency in Kochi
+            </Link>
+            <Link to="/web-development-agency-in-kochi" className="underline font-semibold">
+              Web development in Kochi
+            </Link>
+            <Link to="/contact" className="underline font-semibold">
+              Contact SocialBureau
+            </Link>
           </div>
         </div>
       </section>

@@ -15,6 +15,8 @@ import {
     Monitor
 } from 'lucide-react';
 import Footer from './Footer';
+import Seo from './Seo';
+import { Link } from 'react-router-dom';
 // TREASURE HUNT DISABLED: import TreasureHuntDiamond from './TreasureHuntDiamond';
 
 const WebDevelopment = () => {
@@ -271,6 +273,12 @@ const WebDevelopment = () => {
 
     return (
         <div className="font-['Inter'] bg-[#FFF8F0] text-[#1A1A1A] overflow-x-hidden wd-page">
+            <Seo
+                title="Web Development Agency in Kochi, Kerala | SocialBureau"
+                description="SocialBureau builds fast, secure, conversion-focused websites and web applications for brands in Kochi, Kerala, and beyond."
+                canonicalUrl="https://www.socialbureau.in/web-development-agency-in-kochi"
+                url="https://www.socialbureau.in/web-development-agency-in-kochi"
+            />
             <style dangerouslySetInnerHTML={{
                 __html: `
                 .wd-page img {
@@ -562,6 +570,26 @@ const WebDevelopment = () => {
                             </div>
                         </div>
                     ))}
+                </div>
+            </section>
+
+            <section className="py-16 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-5xl mx-auto">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-4">Related services</h2>
+                    <p className="text-gray-600 mb-6">
+                        Conversion-focused websites work best when they support paid acquisition and measurement.
+                    </p>
+                    <div className="flex flex-wrap gap-4">
+                        <Link to="/performance-marketing-agency-in-kochi" className="underline font-semibold">
+                            Performance marketing agency in Kochi
+                        </Link>
+                        <Link to="/api-marketing-agency-in-kochi" className="underline font-semibold">
+                            API marketing in Kochi
+                        </Link>
+                        <Link to="/contact" className="underline font-semibold">
+                            Contact SocialBureau
+                        </Link>
+                    </div>
                 </div>
             </section>
 
