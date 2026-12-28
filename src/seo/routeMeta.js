@@ -1,4 +1,5 @@
 import { absoluteUrl, normalizePath } from "./site.js";
+import { NEWS_ARTICLES } from "../data/newsArticles.js";
 
 const DEFAULT_META = {
   title: "SocialBureau – Kerala’s First Data-Driven API Marketing Agency.",
@@ -43,6 +44,23 @@ export const STATIC_ROUTE_META = [
     "/advertise",
     "Advertise with SocialBureau | Direct Sponsorships & Brand Partnerships",
     "Partner with SocialBureau for direct-sold advertising, blog placements, PDF tool sponsorships, and brand collaborations on socialbureau.in.",
+  ),
+  page(
+    "/services",
+    "Digital Services Storefront | Fixed-Price SEO, Content & Ad Packs | SocialBureau",
+    "Order SocialBureau productized digital services in INR: technical SEO audit, monthly SEO blog and social pack, competitor ad teardown, and weekly SEO monitoring.",
+  ),
+  page(
+    "/news",
+    "SocialBureau News | Digital Marketing, Ads & API Briefings",
+    "Industry briefings from SocialBureau on Meta and Google Ads, API marketing, measurement, and AI marketing workflows.",
+  ),
+  ...NEWS_ARTICLES.map((article) =>
+    page(
+      `/news/${article.slug}`,
+      `${article.title} | SocialBureau News`,
+      article.description,
+    ),
   ),
   page(
     "/blog",
@@ -350,6 +368,14 @@ export function getStaticRouteMeta(pathname = "/") {
       noindex: false,
       adsense: true,
     };
+  }
+
+  if (path.startsWith("/news/")) {
+    const slug = path.slice("/news/".length);
+    const article = NEWS_ARTICLES.find((entry) => entry.slug === slug);
+    if (article) {
+      return page(`/news/${article.slug}`, `${article.title} | SocialBureau News`, article.description);
+    }
   }
 
   return {

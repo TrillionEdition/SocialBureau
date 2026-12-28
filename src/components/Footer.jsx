@@ -8,6 +8,7 @@ export default function Footer() {
   {
     title: "Services",
     items: [
+      { label: "Service Packs", href: "/services" },
       { label: "Web Development", href: "/web-development-agency-in-kochi" },
       { label: "API Marketing", href: "/api-marketing-agency-in-kochi" },
       { label: "Performance Marketing", href: "/performance-marketing-agency-in-kochi" },
@@ -30,6 +31,7 @@ export default function Footer() {
     title: "Resources",
     items: [
       { label: "Blog", href: "/blog" },
+      { label: "News", href: "/news" },
       { label: "Write a Blog", href: "/blog/submit" },
       { label: "Careers", href: "/careers" },
       { label: "Partners", href: "/partners" },

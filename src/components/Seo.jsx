@@ -18,10 +18,15 @@ export default function Seo({
   url,
   canonicalUrl,
   noindex = false,
+  ogType = "website",
+  robots,
+  publishedTime,
+  modifiedTime,
 }) {
   const resolvedCanonicalUrl = normalizeAbsoluteUrl(canonicalUrl || url || "/");
   const resolvedPageUrl = normalizeAbsoluteUrl(url || canonicalUrl || "/");
   const resolvedImageUrl = normalizeAbsoluteUrl(image || "/assets/socialbureau.png");
+  const robotsContent = noindex ? "noindex, nofollow" : robots;
 
   return (
     <Helmet>
@@ -29,13 +34,15 @@ export default function Seo({
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       <link rel="canonical" href={resolvedCanonicalUrl} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      {robotsContent && <meta name="robots" content={robotsContent} />}
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={resolvedImageUrl} />
       <meta property="og:url" content={resolvedPageUrl} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
+      {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+      {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />

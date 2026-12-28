@@ -11,7 +11,8 @@ function clean(obj) {
   return obj;
 }
 
-const SITE_URL = 'https://socialbureau.in';
+const SITE_URL = 'https://www.socialbureau.in';
+const PUBLISHER_LOGO = `${SITE_URL}/assets/logo.webp`;
 
 export function generateHomepageSchemas({
   name = 'Social Bureau',
@@ -83,10 +84,11 @@ export function generateBlogPostingSchema(post = {}) {
   const url = post.url || `${SITE_URL}/blogs/${post.slug || post._id}`;
   const image = post.image || post.featuredImage || undefined;
   const datePublished = post.publishedAt || post.createdAt ? new Date(post.publishedAt || post.createdAt).toISOString() : undefined;
-  const dateModified = post.updatedAt ? new Date(post.updatedAt).toISOString() : datePublished;
+  const dateModified = post.dateModified || post.updatedAt ? new Date(post.dateModified || post.updatedAt).toISOString() : datePublished;
   const authorName = post.authorName
     || (typeof post.author === 'string' ? post.author : post.author?.name)
-    || post.authorObj?.name;
+    || post.authorObj?.name
+    || 'SocialBureau';
   const headline = (post.seo && post.seo.title) || post.title || undefined;
   const description = (post.seo && post.seo.description) || post.excerpt || post.description || undefined;
 
@@ -98,7 +100,7 @@ export function generateBlogPostingSchema(post = {}) {
 
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': post.schemaType || 'BlogPosting',
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,
@@ -106,16 +108,17 @@ export function generateBlogPostingSchema(post = {}) {
     headline,
     description,
     image: image ? [image] : undefined,
-    author: authorName ? {
-      '@type': 'Person',
+    author: {
+      '@type': authorName === 'SocialBureau' ? 'Organization' : 'Person',
       name: authorName,
-    } : undefined,
+    },
     publisher: {
       '@type': 'Organization',
-      name: 'Social Bureau',
+      name: 'SocialBureau',
+      url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/assets/logo.png`,
+        url: PUBLISHER_LOGO,
       },
     },
     datePublished,
@@ -124,6 +127,75 @@ export function generateBlogPostingSchema(post = {}) {
   };
 
   return clean(schema);
+}
+
+export function generateArticleSchema(post = {}) {
+  return generateBlogPostingSchema({ ...post, schemaType: 'Article' });
+}
+
+export function generateNewsArticleSchema(article = {}) {
+  if (!article?.slug) return null;
+  const url = `${SITE_URL}/news/${article.slug}`;
+  return clean({
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified || article.datePublished,
+    author: {
+      '@type': 'Organization',
+      name: article.author || 'SocialBureau',
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'SocialBureau',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: PUBLISHER_LOGO,
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+    image: article.image ? [article.image] : [`${SITE_URL}/assets/socialbureau.png`],
+  });
+}
+
+export function generateNewsIndexSchema(articles = []) {
+  return clean({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'SocialBureau News',
+    url: `${SITE_URL}/news`,
+    hasPart: articles.map((article) => ({
+      '@type': 'NewsArticle',
+      headline: article.title,
+      url: `${SITE_URL}/news/${article.slug}`,
+      datePublished: article.datePublished,
+    })),
+  });
+}
+
+export function generateServicesPageSchema(packs = []) {
+  return clean({
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: 'SocialBureau productized digital services',
+    url: `${SITE_URL}/services`,
+    itemListElement: packs.map((pack, index) => ({
+      '@type': 'Offer',
+      position: index + 1,
+      name: pack.name,
+      price: pack.priceInr,
+      priceCurrency: 'INR',
+      url: `${SITE_URL}/services`,
+      availability: 'https://schema.org/InStock',
+    })),
+  });
 }
 
 export function generateServiceSchema(service = {}, breadcrumbs = []) {
@@ -159,5 +231,13 @@ export function generateServiceSchema(service = {}, breadcrumbs = []) {
   return clean([serviceSchema, breadcrumb]);
 }
 
-export default { generateHomepageSchemas, generateBlogPostingSchema, generateServiceSchema };
+export default {
+  generateHomepageSchemas,
+  generateBlogPostingSchema,
+  generateArticleSchema,
+  generateNewsArticleSchema,
+  generateNewsIndexSchema,
+  generateServicesPageSchema,
+  generateServiceSchema,
+};
 
