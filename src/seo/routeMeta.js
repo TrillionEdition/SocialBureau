@@ -1,5 +1,6 @@
 import { absoluteUrl, normalizePath } from "./site.js";
 import { NEWS_ARTICLES } from "../data/newsArticles.js";
+import { PLAYBOOK_2027 } from "../data/playbook2027.js";
 
 const DEFAULT_META = {
   title: "SocialBureau – Kerala’s First Data-Driven API Marketing Agency.",
@@ -54,6 +55,11 @@ export const STATIC_ROUTE_META = [
     "/news",
     "SocialBureau News | Digital Marketing, Ads & API Briefings",
     "Industry briefings from SocialBureau on Meta and Google Ads, API marketing, measurement, and AI marketing workflows.",
+  ),
+  page(
+    "/news/2027-playbook",
+    `${PLAYBOOK_2027.title} | SocialBureau News`,
+    PLAYBOOK_2027.description,
   ),
   ...NEWS_ARTICLES.map((article) =>
     page(
@@ -368,6 +374,14 @@ export function getStaticRouteMeta(pathname = "/") {
       noindex: false,
       adsense: true,
     };
+  }
+
+  if (path === "/news/2027-playbook") {
+    return page(
+      "/news/2027-playbook",
+      `${PLAYBOOK_2027.title} | SocialBureau News`,
+      PLAYBOOK_2027.description,
+    );
   }
 
   if (path.startsWith("/news/")) {

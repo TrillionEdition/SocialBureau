@@ -16,6 +16,7 @@ export default function NewsArticle() {
   const { slug } = useParams();
   const article = getNewsArticle(slug);
 
+  if (slug === "2027-playbook") return <Navigate to="/news/2027-playbook" replace />;
   if (!article) return <Navigate to="/404" replace />;
 
   const url = `https://www.socialbureau.in/news/${article.slug}`;
