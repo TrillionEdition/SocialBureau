@@ -84,7 +84,8 @@ export default function Playbook2027Blueprint() {
 
   return (
     <section id="blueprint" className="pb27-blueprint" aria-labelledby="blueprint-heading">
-      <p className="pb27-kicker">Interactive addon</p>
+      <div className="pb27-horizon" aria-hidden="true" />
+      <p className="pb27-kicker">sb blueprint --interactive</p>
       <h2 id="blueprint-heading">Build your 2027 Growth Blueprint Card</h2>
       <p className="pb27-copy">
         Tap three choices. The card updates immediately with a channel mix, Q1 priorities, share
@@ -114,11 +115,10 @@ export default function Playbook2027Blueprint() {
       />
 
       {blueprint && pack ? (
-        <article className="pb27-glass pb27-card" aria-live="polite">
-          <p className="pb27-kicker">2027 SocialBureau Blueprint Card</p>
-          <h3 style={{ margin: "0.8rem 0 0.35rem", fontSize: "1.45rem", letterSpacing: "-0.03em" }}>
-            {blueprint.title}
-          </h3>
+        <article className="pb27-card" aria-live="polite">
+          <p className="pb27-cmd">sb pulse --blueprint 2027</p>
+          <h3 className="pb27-card-kicker">2027 SocialBureau Blueprint Card</h3>
+          <h3 className="pb27-card-title">{blueprint.title}</h3>
           <p className="pb27-copy">{blueprint.summary}</p>
 
           <div className="pb27-bars">
@@ -138,9 +138,7 @@ export default function Playbook2027Blueprint() {
             ))}
           </div>
 
-          <h3 style={{ margin: "0 0 0.55rem", fontSize: "0.78rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#f0d78c" }}>
-            Q1 2027 priorities
-          </h3>
+          <h3 className="pb27-card-kicker">Q1 2027 priorities</h3>
           <ol className="pb27-copy">
             {blueprint.priorities.map((item) => (
               <li key={item} style={{ marginBottom: "0.45rem" }}>
@@ -153,18 +151,10 @@ export default function Playbook2027Blueprint() {
             <button type="button" onClick={nativeShare}>
               Share
             </button>
-            <a
-              href={`https://wa.me/?text=${encodedText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={`https://wa.me/?text=${encodedText}`} target="_blank" rel="noopener noreferrer">
               WhatsApp
             </a>
-            <a
-              href={`https://twitter.com/intent/tweet?text=${encodedText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={`https://twitter.com/intent/tweet?text=${encodedText}`} target="_blank" rel="noopener noreferrer">
               X
             </a>
             <a
@@ -187,9 +177,9 @@ export default function Playbook2027Blueprint() {
             </p>
           ) : null}
 
-          <div className="pb27-actions" style={{ marginTop: "1.1rem" }}>
+          <div className="pb27-actions" style={{ marginTop: "1.1rem", justifyContent: "flex-start" }}>
             <Link className="pb27-btn pb27-btn-primary" to={`/services#${pack.id}`}>
-              Open {pack.name}
+              Open {pack.name} ›
             </Link>
           </div>
         </article>

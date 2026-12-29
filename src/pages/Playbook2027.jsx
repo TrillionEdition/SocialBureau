@@ -14,6 +14,8 @@ import { generateNewsArticleSchema, generatePlaybookFaqSchema } from "../utils/s
 import "./playbook2027.css";
 
 const UNLOCK_MS = new Date(PLAYBOOK_2027_UNLOCK_AT).getTime();
+const TAKEAWAY_COUNT = PLAYBOOK_CHAPTERS.reduce((sum, chapter) => sum + chapter.takeaways.length, 0);
+const ACTION_COUNT = PLAYBOOK_CHAPTERS.reduce((sum, chapter) => sum + chapter.checklist.length, 0);
 
 function getCountdownParts(now) {
   const delta = Math.max(0, UNLOCK_MS - now);
@@ -31,21 +33,62 @@ function pad(value) {
   return String(value).padStart(2, "0");
 }
 
+function CountUp({ value, active, padValue = false }) {
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value);
+      return undefined;
+    }
+    const start = performance.now();
+    const duration = 900;
+    let frame = 0;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      setShown(Math.round(value * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [active, value]);
+
+  return padValue ? pad(shown) : String(shown).padStart(2, "0");
+}
+
 export default function Playbook2027() {
   const pageRef = useRef(null);
+  const metricsRef = useRef(null);
   const [now, setNow] = useState(() => Date.now());
   const [progress, setProgress] = useState(0);
   const [progressPinned, setProgressPinned] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const [activeChapter, setActiveChapter] = useState(PLAYBOOK_CHAPTERS[0].id);
+  const [metricsActive, setMetricsActive] = useState(false);
   const progressBarRef = useRef(null);
   const lastScrollYRef = useRef(0);
   const countdown = useMemo(() => getCountdownParts(now), [now]);
-  const mood = PLAYBOOK_CHAPTERS.find((chapter) => chapter.id === activeChapter)?.mood || "meta";
+  const mood = progressPinned
+    ? PLAYBOOK_CHAPTERS.find((chapter) => chapter.id === activeChapter)?.mood || "meta"
+    : "hero";
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const node = metricsRef.current;
+    if (!node) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setMetricsActive(true);
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -69,6 +112,7 @@ export default function Playbook2027() {
   }, []);
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -79,6 +123,19 @@ export default function Playbook2027() {
       pageRef.current?.style.setProperty("--pb-progress", String(next));
 
       const hero = pageRef.current?.querySelector(".pb27-hero");
+      const heroHeight = hero?.offsetHeight || window.innerHeight;
+      const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroHeight)));
+      pageRef.current?.style.setProperty("--pb-hero", String(heroProgress));
+      if (!reduceMotion) {
+        pageRef.current?.style.setProperty("--pb-planet-y", `${28 - heroProgress * 46}px`);
+        pageRef.current?.style.setProperty("--pb-planet-scale", String(1 + heroProgress * 0.08));
+        pageRef.current?.style.setProperty("--pb-beam", String(0.38 + heroProgress * 0.62));
+      } else {
+        pageRef.current?.style.setProperty("--pb-planet-y", "0px");
+        pageRef.current?.style.setProperty("--pb-planet-scale", "1");
+        pageRef.current?.style.setProperty("--pb-beam", "1");
+      }
+
       const bar = progressBarRef.current;
       const pin = Boolean(hero && hero.getBoundingClientRect().bottom <= 56);
       setProgressPinned(pin);
@@ -122,6 +179,27 @@ export default function Playbook2027() {
     });
   };
 
+  const metrics = countdown.unlocked
+    ? [
+        { icon: "●", label: "Days", value: 0, sub: "horizon reached", live: true },
+        { icon: "●", label: "Hours", value: 0, sub: "playbook unlocked", live: true },
+        { icon: "●", label: "Minutes", value: 0, sub: "Q1 is open", live: true },
+        { icon: "●", label: "Seconds", value: 0, sub: "2027 live", live: true },
+      ]
+    : [
+        { icon: "◷", label: "Days", value: countdown.days, sub: "until 1 Jan 2027", live: true },
+        { icon: "◷", label: "Hours", value: countdown.hours, sub: "live countdown", live: true },
+        { icon: "◷", label: "Minutes", value: countdown.minutes, sub: "IST horizon", live: true },
+        { icon: "◷", label: "Seconds", value: countdown.seconds, sub: "ticking", live: true },
+      ];
+
+  const signals = [
+    { icon: "◎", label: "Chapters", value: PLAYBOOK_CHAPTERS.length, sub: "2027 tracks" },
+    { icon: "▤", label: "Takeaways", value: TAKEAWAY_COUNT, sub: "key notes" },
+    { icon: "☰", label: "Q1 actions", value: ACTION_COUNT, sub: "checklists" },
+    { icon: "?", label: "FAQs", value: PLAYBOOK_FAQS.length, sub: "briefing answers" },
+  ];
+
   return (
     <div ref={pageRef} className={`pb27${navHidden ? " is-nav-hidden" : ""}`} data-mood={mood}>
       <Seo
@@ -137,64 +215,62 @@ export default function Playbook2027() {
       />
       <SchemaMarkup data={[generateNewsArticleSchema(PLAYBOOK_2027), generatePlaybookFaqSchema(PLAYBOOK_FAQS)]} />
 
-      <div className="pb27-ambient" aria-hidden="true">
-        <div className="pb27-orb pb27-orb-a" />
-        <div className="pb27-orb pb27-orb-b" />
-        <div className="pb27-orb pb27-orb-c" />
-        <div className="pb27-mesh" />
-        <div className="pb27-grain" />
-      </div>
-
       <div className="pb27-shell">
         <header className="pb27-hero">
-          <p className="pb27-kicker">Special edition · SocialBureau News</p>
-          <h1>
-            Scroll into
-            <br />
-            <em>2027.</em>
-          </h1>
-          <p className="pb27-lead">
-            A mobile-first playbook for Indian brands: Meta creative AI, Google answer engines,
-            API-first automation, and creator plus WhatsApp commerce — with Q1 checklists you can
-            actually run.
-          </p>
-
-          {countdown.unlocked ? (
-            <div className="pb27-unlocked">
-              <strong>2027 Playbook Unlocked</strong>
-              <p className="pb27-copy" style={{ marginTop: "0.35rem" }}>
-                The new year is open. Use the chapters and blueprint card to set the Q1 operating plan.
-              </p>
-            </div>
-          ) : (
-            <div className="pb27-countdown" aria-live="polite" aria-label="Countdown to 1 January 2027">
-              {[
-                ["Days", countdown.days],
-                ["Hours", countdown.hours],
-                ["Minutes", countdown.minutes],
-                ["Seconds", countdown.seconds],
-              ].map(([label, value]) => (
-                <div key={label} className="pb27-count-cell">
-                  <strong>{pad(value)}</strong>
-                  <span>{label}</span>
+          <div className="pb27-frame" ref={metricsRef}>
+            <p className="pb27-cmd">sb pulse --year 2027 --marketing-insights</p>
+            {countdown.unlocked ? (
+              <p className="pb27-unlocked">2027 Playbook Unlocked</p>
+            ) : null}
+            <div className="pb27-metrics" aria-live="polite" aria-label="2027 playbook telemetry">
+              {metrics.map((metric) => (
+                <div key={metric.label} className="pb27-metric">
+                  <span className="pb27-metric-label">
+                    <span className="pb27-metric-icon" aria-hidden="true">{metric.icon}</span>
+                    {metric.label}
+                  </span>
+                  <strong>
+                    {metric.live ? pad(metric.value) : metric.value}
+                  </strong>
+                  <em>{metric.sub}</em>
+                </div>
+              ))}
+              {signals.map((metric) => (
+                <div key={metric.label} className="pb27-metric">
+                  <span className="pb27-metric-label">
+                    <span className="pb27-metric-icon" aria-hidden="true">{metric.icon}</span>
+                    {metric.label}
+                  </span>
+                  <strong>
+                    <CountUp value={metric.value} active={metricsActive} />
+                  </strong>
+                  <em>{metric.sub}</em>
                 </div>
               ))}
             </div>
-          )}
-
-          <div className="pb27-actions">
-            <button type="button" className="pb27-btn pb27-btn-primary" onClick={() => scrollToId("meta-ads")}>
-              Scroll into 2027
-            </button>
-            <button type="button" className="pb27-btn pb27-btn-ghost" onClick={() => scrollToId("blueprint")}>
-              Build blueprint card
-            </button>
           </div>
 
-          <button type="button" className="pb27-scroll-prompt" onClick={() => scrollToId("meta-ads")}>
-            <span className="pb27-scroll-line" />
-            Scroll into 2027
-          </button>
+          <div className="pb27-beam" aria-hidden="true">
+            <span className="pb27-beam-line" />
+            <span className="pb27-beam-node" />
+          </div>
+
+          <div className="pb27-hero-copy">
+            <h1>Go further into 2027</h1>
+            <p className="pb27-lead">
+              Step into the 2027 Marketing Playbook — Meta creative AI, answer-engine SEO, APIs, and WhatsApp commerce.
+            </p>
+            <div className="pb27-actions">
+              <button type="button" className="pb27-btn pb27-btn-primary" onClick={() => scrollToId("meta-ads")}>
+                Explore 2027 Playbook ›
+              </button>
+              <button type="button" className="pb27-btn pb27-btn-ghost" onClick={() => scrollToId("blueprint")}>
+                Build My 2027 Blueprint ›
+              </button>
+            </div>
+          </div>
+
+          <div className="pb27-planet" aria-hidden="true" />
         </header>
 
         <div
@@ -225,6 +301,7 @@ export default function Playbook2027() {
 
         {PLAYBOOK_CHAPTERS.map((chapter) => (
           <section key={chapter.id} id={chapter.id} className="pb27-section">
+            <div className="pb27-horizon" aria-hidden="true" />
             <p className="pb27-kicker">{chapter.kicker}</p>
             <h2>{chapter.title}</h2>
             <p className="pb27-copy pb27-reveal">{chapter.summary}</p>
@@ -236,14 +313,14 @@ export default function Playbook2027() {
 
             <div className="pb27-takeaways" aria-label={`${chapter.title} key takeaways`}>
               {chapter.takeaways.map((item) => (
-                <article key={item.title} className="pb27-glass pb27-takeaway pb27-reveal">
+                <article key={item.title} className="pb27-takeaway pb27-reveal">
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
               ))}
             </div>
 
-            <div className="pb27-glass pb27-check pb27-reveal">
+            <div className="pb27-check pb27-reveal">
               <h3>Q1 2027 action checklist</h3>
               <ol>
                 {chapter.checklist.map((item) => (

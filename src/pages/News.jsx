@@ -44,17 +44,21 @@ export default function News() {
 
         <Link
           to="/news/2027-playbook"
-          className="mb-8 block overflow-hidden rounded-[28px] border border-[#d4af37]/35 bg-[#07070a] p-6 text-white shadow-[0_18px_50px_rgba(0,0,0,0.16)] md:p-8"
+          className="relative mb-8 block overflow-hidden border border-white/10 bg-[#05070B] p-6 text-white md:p-8"
         >
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f0d78c] mb-3">
-            Flagship special edition · New Year 2027
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-[-10%] bottom-[-70%] h-[120%] rounded-[100%] border-t border-[#6d5cff]/70 shadow-[0_-24px_70px_rgba(58,160,255,0.28)]"
+          />
+          <p className="relative font-mono text-[11px] tracking-[0.08em] text-white/45 mb-3">
+            sb pulse --year 2027 --marketing-insights
           </p>
-          <h2 className="text-3xl md:text-4xl font-black tracking-tight mb-3">
-            {PLAYBOOK_2027.title}
+          <h2 className="relative text-3xl md:text-4xl font-semibold tracking-tight mb-3">
+            Go further into 2027
           </h2>
-          <p className="text-white/70 leading-relaxed mb-5 max-w-3xl">{PLAYBOOK_2027.description}</p>
-          <span className="inline-flex items-center rounded-full bg-[#E8001A] px-4 py-2 text-sm font-bold">
-            Enter the 2027 playbook
+          <p className="relative text-white/60 leading-relaxed mb-5 max-w-3xl">{PLAYBOOK_2027.description}</p>
+          <span className="relative inline-flex items-center rounded-md bg-white px-4 py-2 text-sm font-bold text-[#0b0d12]">
+            Explore 2027 Playbook ›
           </span>
         </Link>
 
