@@ -145,7 +145,7 @@ export function generateNewsArticleSchema(article = {}) {
     dateModified: article.dateModified || article.datePublished,
     author: {
       '@type': 'Organization',
-      name: article.author || 'SocialBureau',
+      name: article.author || 'SocialBureau Editorial',
       url: SITE_URL,
     },
     publisher: {
@@ -161,7 +161,11 @@ export function generateNewsArticleSchema(article = {}) {
       '@type': 'WebPage',
       '@id': url,
     },
-    image: article.image ? [article.image] : [`${SITE_URL}/assets/socialbureau.png`],
+    image: article.image ? [article.image] : [`${SITE_URL}/og/news/${article.slug}.png`],
+    articleSection: article.category,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    url,
   });
 }
 

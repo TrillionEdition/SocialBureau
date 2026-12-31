@@ -13,6 +13,11 @@ export default function RouteSeo() {
       canonicalUrl={meta.canonical}
       url={meta.canonical}
       noindex={meta.noindex}
+      image={meta.image}
+      imageAlt={meta.imageAlt}
+      ogType={meta.ogType}
+      robots={meta.robots}
+      siteName={meta.siteName || "SocialBureau"}
     />
   );
 }

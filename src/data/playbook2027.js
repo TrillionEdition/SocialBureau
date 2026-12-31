@@ -1,8 +1,10 @@
+import { withNewsOgImage } from "../seo/newsOg.js";
+
 export const PLAYBOOK_2027_PATH = "/news/2027-playbook";
 export const PLAYBOOK_2027_URL = "https://www.socialbureau.in/news/2027-playbook";
 export const PLAYBOOK_2027_UNLOCK_AT = "2027-01-01T00:00:00+05:30";
 
-export const PLAYBOOK_2027 = {
+export const PLAYBOOK_2027 = withNewsOgImage({
   slug: "2027-playbook",
   title: "2027 Marketing Playbook: Meta AI Creative, Answer-Engine SEO, APIs, and WhatsApp Commerce",
   description:
@@ -11,10 +13,8 @@ export const PLAYBOOK_2027 = {
   dateModified: "2026-12-29T08:00:00.000Z",
   author: "SocialBureau Editorial",
   category: "Special Edition",
-  image: "https://www.socialbureau.in/assets/socialbureau.png",
-  imageSrc: "/assets/socialbureau.png",
   imageAlt: "SocialBureau 2027 Marketing Playbook",
-};
+});
 
 export const PLAYBOOK_CHAPTERS = [
   {

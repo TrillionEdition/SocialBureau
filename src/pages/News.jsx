@@ -3,7 +3,10 @@ import Seo from "../components/Seo";
 import SchemaMarkup from "../components/SchemaMarkup";
 import { NEWS_ARTICLES } from "../data/newsArticles";
 import { PLAYBOOK_2027 } from "../data/playbook2027";
+import { NEWS_INDEX_OG_IMAGE } from "../seo/newsOg";
 import { generateNewsIndexSchema } from "../utils/schema";
+import NewsCover from "../components/news/NewsCover";
+import "../components/news/newsShare.css";
 
 function formatDate(value) {
   return new Date(value).toLocaleDateString("en-IN", {
@@ -21,7 +24,9 @@ export default function News() {
         description="Industry briefings from SocialBureau on Meta and Google Ads, API marketing, measurement, and AI marketing workflows."
         canonicalUrl="https://www.socialbureau.in/news"
         url="https://www.socialbureau.in/news"
-        image="https://www.socialbureau.in/assets/socialbureau.png"
+        image={NEWS_INDEX_OG_IMAGE}
+        imageAlt="SocialBureau News"
+        siteName="SocialBureau"
       />
       <SchemaMarkup data={generateNewsIndexSchema([PLAYBOOK_2027, ...NEWS_ARTICLES])} />
 
@@ -74,6 +79,10 @@ export default function News() {
                 </span>
                 <span>{formatDate(article.datePublished)}</span>
               </div>
+              <NewsCover
+                src={article.imageSrc || article.image}
+                alt={article.imageAlt || article.title}
+              />
               <h2 className="text-2xl md:text-3xl font-black tracking-tight mb-3">
                 <Link to={`/news/${article.slug}`} className="hover:text-[#E8001A] transition-colors">
                   {article.title}
