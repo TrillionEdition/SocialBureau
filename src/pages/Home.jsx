@@ -966,29 +966,6 @@ export const Home = () => {
 </section> */}
 <LogoMarquee />
 
-      {/* ---- BANNER SECTION ---- */}
-      <section className="w-full bg-white py-2 sm:py-3 cursor-pointer hover:opacity-90 transition-opacity" onClick={() => window.open('https://secretsanta.socialbureau.in/', '_blank')}>
-        {/* Mobile Banner */}
-        <div className="sm:hidden">
-          <img
-            src="/assets/SocialBureauSSSww.webp"
-            alt="Mobile Banner"
-            className="w-full h-auto object-contain"
-            style={{ maxHeight: "100px" }}
-          />
-        </div>
-
-        {/* Desktop Banner */}
-        <div className="hidden sm:block">
-          <img
-            src="/assets/SocialBureauSSS.webp"
-            alt="Desktop Banner"
-            className="w-full h-auto "
-            style={{ maxHeight: "300px" }}
-          />
-        </div>
-      </section>
-
       {/* ---- HERO SECTION ---- */}
       <section className="min-h-screen flex flex-col justify-center pt-2 sm:pt-20 relative overflow-hidden">
         {/* Hero Background Gradient Mesh */}
