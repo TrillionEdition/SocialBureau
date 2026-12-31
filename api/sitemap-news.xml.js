@@ -1,4 +1,5 @@
 import { NEWS_ARTICLES } from "../src/data/newsArticles.js";
+import { PLAYBOOK_2027 } from "../src/data/playbook2027.js";
 
 function escapeXml(str) {
   if (!str && str !== 0) return "";
@@ -16,7 +17,7 @@ export default async function handler(req, res) {
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">';
   xml += `<url><loc>${SITE}/news</loc></url>`;
 
-  for (const article of NEWS_ARTICLES) {
+  for (const article of [PLAYBOOK_2027, ...NEWS_ARTICLES]) {
     xml += "<url>";
     xml += `<loc>${escapeXml(`${SITE}/news/${article.slug}`)}</loc>`;
     xml += "<news:news>";

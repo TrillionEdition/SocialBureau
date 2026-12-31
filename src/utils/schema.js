@@ -165,6 +165,21 @@ export function generateNewsArticleSchema(article = {}) {
   });
 }
 
+export function generatePlaybookFaqSchema(faqs = []) {
+  return clean({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  });
+}
+
 export function generateNewsIndexSchema(articles = []) {
   return clean({
     '@context': 'https://schema.org',
@@ -237,6 +252,7 @@ export default {
   generateArticleSchema,
   generateNewsArticleSchema,
   generateNewsIndexSchema,
+  generatePlaybookFaqSchema,
   generateServicesPageSchema,
   generateServiceSchema,
 };

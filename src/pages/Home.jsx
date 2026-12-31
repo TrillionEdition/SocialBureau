@@ -15,6 +15,7 @@ import HintCard from './TreasureHunt/HintCard';
 import { startTreasureHunt, startTreasureHuntTimer } from "../utils/treasureHunt";
 import LogoMarquee from '@/components/LogoMarquee';
 import { CHANNEL_LOGOS } from '@/utils/channelLogos';
+import NewYear2027Banner from '@/components/NewYear2027Banner';
 
 const handleJoinWaitingList = async ({ onResult } = {}) => {
   let email = null;
@@ -965,6 +966,8 @@ export const Home = () => {
   </a>
 </section> */}
 <LogoMarquee />
+
+      <NewYear2027Banner />
 
       {/* ---- HERO SECTION ---- */}
       <section className="min-h-screen flex flex-col justify-center pt-2 sm:pt-20 relative overflow-hidden">

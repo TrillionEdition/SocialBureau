@@ -69,6 +69,7 @@ const Advertise = lazy(() => import("./pages/Advertise"));
 const Services = lazy(() => import("./pages/Services"));
 const News = lazy(() => import("./pages/News"));
 const NewsArticle = lazy(() => import("./pages/NewsArticle"));
+const Playbook2027 = lazy(() => import("./pages/Playbook2027"));
 const CompanyAchievements = lazy(() => import("./pages/CompanyAchievements"));
 const NotFound = lazy(() =>
   import("./pages/NotFound").then((module) => ({ default: module.NotFound })),
@@ -499,6 +500,7 @@ function App() {
             <Route path="/advertise" element={<Advertise />} />
             <Route path="/services" element={<Services />} />
             <Route path="/news" element={<News />} />
+            <Route path="/news/2027-playbook" element={<Playbook2027 />} />
             <Route path="/news/:slug" element={<NewsArticle />} />
             <Route path="/youtube-campaign" element={<CampaignBooking />} />
             <Route path="/client/campaigns" element={<ProtectedRoute><ClientCampaigns /></ProtectedRoute>} />

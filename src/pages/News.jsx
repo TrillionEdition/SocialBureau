@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import SchemaMarkup from "../components/SchemaMarkup";
 import { NEWS_ARTICLES } from "../data/newsArticles";
+import { PLAYBOOK_2027 } from "../data/playbook2027";
 import { generateNewsIndexSchema } from "../utils/schema";
 
 function formatDate(value) {
@@ -22,7 +23,7 @@ export default function News() {
         url="https://www.socialbureau.in/news"
         image="https://www.socialbureau.in/assets/socialbureau.png"
       />
-      <SchemaMarkup data={generateNewsIndexSchema(NEWS_ARTICLES)} />
+      <SchemaMarkup data={generateNewsIndexSchema([PLAYBOOK_2027, ...NEWS_ARTICLES])} />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8001A] mb-4">
@@ -40,6 +41,26 @@ export default function News() {
           </Link>
           .
         </p>
+
+        <Link
+          to="/news/2027-playbook"
+          className="relative mb-8 block overflow-hidden border border-white/10 bg-[#05070B] p-6 text-white md:p-8"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-[-10%] bottom-[-70%] h-[120%] rounded-[100%] border-t border-[#6d5cff]/70 shadow-[0_-24px_70px_rgba(58,160,255,0.28)]"
+          />
+          <p className="relative font-mono text-[11px] tracking-[0.08em] text-white/45 mb-3">
+            sb pulse --year 2027 --marketing-insights
+          </p>
+          <h2 className="relative text-3xl md:text-4xl font-semibold tracking-tight mb-3">
+            Go further into 2027
+          </h2>
+          <p className="relative text-white/60 leading-relaxed mb-5 max-w-3xl">{PLAYBOOK_2027.description}</p>
+          <span className="relative inline-flex items-center rounded-md bg-white px-4 py-2 text-sm font-bold text-[#0b0d12]">
+            Explore 2027 Playbook ›
+          </span>
+        </Link>
 
         <section className="grid gap-6">
           {NEWS_ARTICLES.map((article) => (

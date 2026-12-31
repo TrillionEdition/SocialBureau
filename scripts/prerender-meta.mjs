@@ -10,8 +10,10 @@ import {
   generateArticleSchema,
   generateNewsArticleSchema,
   generateNewsIndexSchema,
+  generatePlaybookFaqSchema,
   generateServicesPageSchema,
 } from "../src/utils/schema.js";
+import { PLAYBOOK_2027, PLAYBOOK_FAQS } from "../src/data/playbook2027.js";
 import { ADSENSE_SCRIPT_SRC, SITE_URL, absoluteUrl } from "../src/seo/site.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -81,6 +83,21 @@ function applyMeta(html, meta) {
     /<meta\s+property=["']og:url["'][^>]*>/i,
     `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />`,
   );
+  next = upsertTag(
+    next,
+    /<meta\s+name=["']twitter:card["'][^>]*>/i,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+  );
+  next = upsertTag(
+    next,
+    /<meta\s+name=["']twitter:title["'][^>]*>/i,
+    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
+  );
+  next = upsertTag(
+    next,
+    /<meta\s+name=["']twitter:description["'][^>]*>/i,
+    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
+  );
 
   if (meta.ogType) {
     next = upsertTag(
@@ -95,6 +112,11 @@ function applyMeta(html, meta) {
       next,
       /<meta\s+property=["']og:image["'][^>]*>/i,
       `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
+    );
+    next = upsertTag(
+      next,
+      /<meta\s+name=["']twitter:image["'][^>]*>/i,
+      `<meta name="twitter:image" content="${escapeHtml(meta.image)}" />`,
     );
   }
 
@@ -222,7 +244,19 @@ function extraStaticMeta() {
         "Industry briefings from SocialBureau on Meta and Google Ads, API marketing, measurement, and AI marketing workflows.",
       canonical: absoluteUrl("/news"),
       adsense: true,
-      jsonLd: generateNewsIndexSchema(NEWS_ARTICLES),
+      jsonLd: generateNewsIndexSchema([PLAYBOOK_2027, ...NEWS_ARTICLES]),
+    },
+    {
+      path: "/news/2027-playbook",
+      title: `${PLAYBOOK_2027.title} | SocialBureau News`,
+      description: PLAYBOOK_2027.description,
+      canonical: absoluteUrl("/news/2027-playbook"),
+      noindex: false,
+      adsense: true,
+      ogType: "article",
+      image: PLAYBOOK_2027.image,
+      robots: "index, follow, max-image-preview:large",
+      jsonLd: [generateNewsArticleSchema(PLAYBOOK_2027), generatePlaybookFaqSchema(PLAYBOOK_FAQS)],
     },
     {
       path: "/services",

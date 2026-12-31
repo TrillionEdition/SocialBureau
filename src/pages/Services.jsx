@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Seo from "../components/Seo";
 import SchemaMarkup from "../components/SchemaMarkup";
 import { SERVICE_PACKS, formatInr, getServicePack } from "../data/servicePacks";
@@ -41,6 +41,21 @@ export default function Services() {
   const selectedBilling =
     selectedPack.billingOptions.find((option) => option.id === form.billingId) ||
     selectedPack.billingOptions[0];
+
+  useEffect(() => {
+    const packId = window.location.hash.replace("#", "");
+    if (!packId) return;
+    const pack = SERVICE_PACKS.find((entry) => entry.id === packId);
+    if (!pack) return;
+    setForm((current) => ({
+      ...current,
+      packId: pack.id,
+      billingId: pack.billingOptions[0].id,
+    }));
+    window.requestAnimationFrame(() => {
+      document.getElementById(pack.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
 
   const updateField = (field, value) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -159,8 +174,9 @@ export default function Services() {
         <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
           {SERVICE_PACKS.map((pack) => (
             <article
+              id={pack.id}
               key={pack.id}
-              className={`relative flex flex-col rounded-[28px] border bg-white p-6 shadow-[0_10px_30px_rgba(10,10,10,0.04)] md:p-7 ${
+              className={`relative flex scroll-mt-28 flex-col rounded-[28px] border bg-white p-6 shadow-[0_10px_30px_rgba(10,10,10,0.04)] md:p-7 ${
                 pack.popular
                   ? "border-[1.5px] border-[rgba(232,0,26,0.55)] shadow-[0_18px_40px_rgba(232,0,26,0.10)]"
                   : "border-[#E6E6EA]"
