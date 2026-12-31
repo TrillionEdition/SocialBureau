@@ -1,6 +1,7 @@
 import { absoluteUrl, normalizePath } from "./site.js";
 import { NEWS_ARTICLES } from "../data/newsArticles.js";
 import { PLAYBOOK_2027 } from "../data/playbook2027.js";
+import { NEWS_INDEX_OG_IMAGE, newsOgImage } from "./newsOg.js";
 
 const DEFAULT_META = {
   title: "SocialBureau – Kerala’s First Data-Driven API Marketing Agency.",
@@ -16,6 +17,11 @@ function page(path, title, description, extra = {}) {
     canonical: extra.canonical || absoluteUrl(path),
     noindex: Boolean(extra.noindex),
     adsense: extra.adsense !== false && !extra.noindex,
+    image: extra.image,
+    imageAlt: extra.imageAlt,
+    ogType: extra.ogType,
+    robots: extra.robots,
+    siteName: extra.siteName,
   };
 }
 
@@ -55,17 +61,36 @@ export const STATIC_ROUTE_META = [
     "/news",
     "SocialBureau News | Digital Marketing, Ads & API Briefings",
     "Industry briefings from SocialBureau on Meta and Google Ads, API marketing, measurement, and AI marketing workflows.",
+    {
+      image: NEWS_INDEX_OG_IMAGE,
+      imageAlt: "SocialBureau News",
+      siteName: "SocialBureau",
+    },
   ),
   page(
     "/news/2027-playbook",
     `${PLAYBOOK_2027.title} | SocialBureau News`,
     PLAYBOOK_2027.description,
+    {
+      image: PLAYBOOK_2027.image,
+      imageAlt: PLAYBOOK_2027.imageAlt,
+      ogType: "article",
+      robots: "index, follow, max-image-preview:large",
+      siteName: "SocialBureau",
+    },
   ),
   ...NEWS_ARTICLES.map((article) =>
     page(
       `/news/${article.slug}`,
       `${article.title} | SocialBureau News`,
       article.description,
+      {
+        image: article.image,
+        imageAlt: article.imageAlt,
+        ogType: "article",
+        robots: "index, follow, max-image-preview:large",
+        siteName: "SocialBureau",
+      },
     ),
   ),
   page(
@@ -381,6 +406,13 @@ export function getStaticRouteMeta(pathname = "/") {
       "/news/2027-playbook",
       `${PLAYBOOK_2027.title} | SocialBureau News`,
       PLAYBOOK_2027.description,
+      {
+        image: PLAYBOOK_2027.image,
+        imageAlt: PLAYBOOK_2027.imageAlt,
+        ogType: "article",
+        robots: "index, follow, max-image-preview:large",
+        siteName: "SocialBureau",
+      },
     );
   }
 
@@ -388,7 +420,13 @@ export function getStaticRouteMeta(pathname = "/") {
     const slug = path.slice("/news/".length);
     const article = NEWS_ARTICLES.find((entry) => entry.slug === slug);
     if (article) {
-      return page(`/news/${article.slug}`, `${article.title} | SocialBureau News`, article.description);
+      return page(`/news/${article.slug}`, `${article.title} | SocialBureau News`, article.description, {
+        image: article.image || newsOgImage(article.slug),
+        imageAlt: article.imageAlt,
+        ogType: "article",
+        robots: "index, follow, max-image-preview:large",
+        siteName: "SocialBureau",
+      });
     }
   }
 

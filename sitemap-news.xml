@@ -2,7 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://www.socialbureau.in/news</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.socialbureau.in/news/2027-q1-marketing-briefing-platform-ai-shifts</loc>
+    <news:news>
+      <news:publication>
+        <news:name>SocialBureau</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T08:00:00.000Z</news:publication_date>
+      <news:title>2027 Marketing Briefing: 5 Platform &amp; AI Shifts Every Agency Must Prepare for in Q1 2027</news:title>
+    </news:news>
   </url>
   <url>
     <loc>https://www.socialbureau.in/news/2027-playbook</loc>
@@ -16,25 +27,14 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.socialbureau.in/news/meta-campaign-ad-set-ad-structure-for-cleaner-tests</loc>
+    <loc>https://www.socialbureau.in/news/ai-marketing-workflows-need-human-approval-and-api-hygiene</loc>
     <news:news>
       <news:publication>
         <news:name>SocialBureau</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-26T08:00:00.000Z</news:publication_date>
-      <news:title>Meta Campaign, Ad Set, and Ad Levels Still Decide Whether a Test Is Readable</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.socialbureau.in/news/why-conversions-api-still-matters-with-meta-pixel</loc>
-    <news:news>
-      <news:publication>
-        <news:name>SocialBureau</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T08:00:00.000Z</news:publication_date>
-      <news:title>Why the Meta Pixel and Conversions API Still Belong in the Same Measurement Plan</news:title>
+      <news:publication_date>2026-12-28T08:00:00.000Z</news:publication_date>
+      <news:title>AI Marketing Workflows Still Need Human Approval and Basic API Hygiene</news:title>
     </news:news>
   </url>
   <url>
@@ -49,14 +49,25 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.socialbureau.in/news/ai-marketing-workflows-need-human-approval-and-api-hygiene</loc>
+    <loc>https://www.socialbureau.in/news/why-conversions-api-still-matters-with-meta-pixel</loc>
     <news:news>
       <news:publication>
         <news:name>SocialBureau</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-28T08:00:00.000Z</news:publication_date>
-      <news:title>AI Marketing Workflows Still Need Human Approval and Basic API Hygiene</news:title>
+      <news:publication_date>2026-12-27T08:00:00.000Z</news:publication_date>
+      <news:title>Why the Meta Pixel and Conversions API Still Belong in the Same Measurement Plan</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.socialbureau.in/news/meta-campaign-ad-set-ad-structure-for-cleaner-tests</loc>
+    <news:news>
+      <news:publication>
+        <news:name>SocialBureau</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T08:00:00.000Z</news:publication_date>
+      <news:title>Meta Campaign, Ad Set, and Ad Levels Still Decide Whether a Test Is Readable</news:title>
     </news:news>
   </url>
 </urlset>

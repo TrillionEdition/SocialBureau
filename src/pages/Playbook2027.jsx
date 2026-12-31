@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import SchemaMarkup from "../components/SchemaMarkup";
 import Playbook2027Blueprint from "../components/Playbook2027Blueprint";
+import NewsShareBar from "../components/news/NewsShareBar";
+import NewsWatermark from "../components/news/NewsWatermark";
+import "../components/news/newsShare.css";
 import {
   PLAYBOOK_2027,
   PLAYBOOK_2027_UNLOCK_AT,
@@ -208,7 +211,9 @@ export default function Playbook2027() {
         canonicalUrl={PLAYBOOK_2027_URL}
         url={PLAYBOOK_2027_URL}
         image={PLAYBOOK_2027.image}
+        imageAlt={PLAYBOOK_2027.imageAlt}
         ogType="article"
+        siteName="SocialBureau"
         robots="index, follow, max-image-preview:large"
         publishedTime={PLAYBOOK_2027.datePublished}
         modifiedTime={PLAYBOOK_2027.dateModified}
@@ -217,6 +222,7 @@ export default function Playbook2027() {
 
       <div className="pb27-shell">
         <header className="pb27-hero">
+          <NewsWatermark />
           <div className="pb27-frame" ref={metricsRef}>
             <p className="pb27-cmd">sb pulse --year 2027 --marketing-insights</p>
             {countdown.unlocked ? (
@@ -343,6 +349,10 @@ export default function Playbook2027() {
             </details>
           ))}
         </section>
+
+        <div className="pb27-share-wrap">
+          <NewsShareBar article={PLAYBOOK_2027} />
+        </div>
 
         <section className="pb27-section" style={{ paddingBottom: "4.5rem" }}>
           <p className="pb27-kicker">Keep reading</p>

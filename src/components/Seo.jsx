@@ -15,10 +15,12 @@ export default function Seo({
   description,
   keywords,
   image,
+  imageAlt,
   url,
   canonicalUrl,
   noindex = false,
   ogType = "website",
+  siteName = "SocialBureau",
   robots,
   publishedTime,
   modifiedTime,
@@ -36,9 +38,11 @@ export default function Seo({
       <link rel="canonical" href={resolvedCanonicalUrl} />
       {robotsContent && <meta name="robots" content={robotsContent} />}
 
+      <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={resolvedImageUrl} />
+      {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
       <meta property="og:url" content={resolvedPageUrl} />
       <meta property="og:type" content={ogType} />
       {publishedTime && <meta property="article:published_time" content={publishedTime} />}

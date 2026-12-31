@@ -15,6 +15,7 @@ import {
 } from "../src/utils/schema.js";
 import { PLAYBOOK_2027, PLAYBOOK_FAQS } from "../src/data/playbook2027.js";
 import { ADSENSE_SCRIPT_SRC, SITE_URL, absoluteUrl } from "../src/seo/site.js";
+import { NEWS_INDEX_OG_IMAGE } from "../src/seo/newsOg.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "../dist");
@@ -70,6 +71,11 @@ function applyMeta(html, meta) {
   );
   next = upsertTag(
     next,
+    /<meta\s+property=["']og:site_name["'][^>]*>/i,
+    `<meta property="og:site_name" content="${escapeHtml(meta.siteName || "SocialBureau")}" />`,
+  );
+  next = upsertTag(
+    next,
     /<meta\s+property=["']og:title["'][^>]*>/i,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
   );
@@ -118,6 +124,13 @@ function applyMeta(html, meta) {
       /<meta\s+name=["']twitter:image["'][^>]*>/i,
       `<meta name="twitter:image" content="${escapeHtml(meta.image)}" />`,
     );
+    if (meta.imageAlt) {
+      next = upsertTag(
+        next,
+        /<meta\s+property=["']og:image:alt["'][^>]*>/i,
+        `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}" />`,
+      );
+    }
   }
 
   if (meta.robots) {
@@ -232,6 +245,8 @@ function extraStaticMeta() {
     adsense: true,
     ogType: "article",
     image: article.image,
+    imageAlt: article.imageAlt || article.title,
+    siteName: "SocialBureau",
     robots: "index, follow, max-image-preview:large",
     jsonLd: generateNewsArticleSchema(article),
   }));
@@ -244,6 +259,9 @@ function extraStaticMeta() {
         "Industry briefings from SocialBureau on Meta and Google Ads, API marketing, measurement, and AI marketing workflows.",
       canonical: absoluteUrl("/news"),
       adsense: true,
+      image: NEWS_INDEX_OG_IMAGE,
+      imageAlt: "SocialBureau News",
+      siteName: "SocialBureau",
       jsonLd: generateNewsIndexSchema([PLAYBOOK_2027, ...NEWS_ARTICLES]),
     },
     {
@@ -255,6 +273,8 @@ function extraStaticMeta() {
       adsense: true,
       ogType: "article",
       image: PLAYBOOK_2027.image,
+      imageAlt: PLAYBOOK_2027.imageAlt,
+      siteName: "SocialBureau",
       robots: "index, follow, max-image-preview:large",
       jsonLd: [generateNewsArticleSchema(PLAYBOOK_2027), generatePlaybookFaqSchema(PLAYBOOK_FAQS)],
     },
