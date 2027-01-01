@@ -4,7 +4,7 @@ import SchemaMarkup from "../components/SchemaMarkup";
 import NewsCover from "../components/news/NewsCover";
 import NewsShareBar from "../components/news/NewsShareBar";
 import { getNewsArticle } from "../data/newsArticles";
-import { generateNewsArticleSchema } from "../utils/schema";
+import { generateNewsArticleSchema, generatePlaybookFaqSchema } from "../utils/schema";
 import "../components/news/newsShare.css";
 
 function formatDate(value) {
@@ -63,6 +63,53 @@ function ArticleBlock({ block, index }) {
     );
   }
 
+  if (block.type === "table") {
+    return (
+      <figure key={index} className="news-table-wrap">
+        {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+        <div className="news-table-scroll">
+          <table className="news-table">
+            <thead>
+              <tr>
+                {block.headers.map((header) => (
+                  <th key={header} scope="col">
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row.join("|")}>
+                  {row.map((cell, cellIndex) => (
+                    <td key={`${cellIndex}-${cell}`}>
+                      <RichText text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </figure>
+    );
+  }
+
+  if (block.type === "faq") {
+    return (
+      <div key={index} className="news-faq">
+        {block.items.map((item) => (
+          <section key={item.q} className="news-faq-item">
+            <h3>{item.q}</h3>
+            <p>
+              <RichText text={item.a} />
+            </p>
+          </section>
+        ))}
+      </div>
+    );
+  }
+
   if (block.type === "sources") {
     return (
       <aside key={index} className="rounded-3xl border border-[#E6E6EA] bg-[#F5F5F7] p-6">
@@ -106,6 +153,7 @@ export default function NewsArticle() {
       <Seo
         title={`${article.title} | SocialBureau News`}
         description={article.description}
+        keywords={Array.isArray(article.keywords) ? article.keywords.join(", ") : article.keywords}
         canonicalUrl={url}
         url={url}
         image={article.image}
@@ -116,7 +164,13 @@ export default function NewsArticle() {
         publishedTime={article.datePublished}
         modifiedTime={article.dateModified}
       />
-      <SchemaMarkup data={generateNewsArticleSchema(article)} />
+      <SchemaMarkup
+        data={
+          article.faqs?.length
+            ? [generateNewsArticleSchema(article), generatePlaybookFaqSchema(article.faqs)]
+            : generateNewsArticleSchema(article)
+        }
+      />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-[#6E6E73]">

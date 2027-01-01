@@ -1,4 +1,5 @@
 import { withNewsOgImage } from "../seo/newsOg.js";
+import { WHATSAPP_INR_BILLING_2027 } from "./whatsappInrBilling2027.js";
 
 export const NEWS_PUBLISHER = {
   name: "SocialBureau",
@@ -7,6 +8,7 @@ export const NEWS_PUBLISHER = {
 };
 
 const NEWS_ARTICLE_RECORDS = [
+  WHATSAPP_INR_BILLING_2027,
   {
     slug: "2027-q1-marketing-briefing-platform-ai-shifts",
     title: "2027 Marketing Briefing: 5 Platform & AI Shifts Every Agency Must Prepare for in Q1 2027",

@@ -248,7 +248,9 @@ function extraStaticMeta() {
     imageAlt: article.imageAlt || article.title,
     siteName: "SocialBureau",
     robots: "index, follow, max-image-preview:large",
-    jsonLd: generateNewsArticleSchema(article),
+    jsonLd: article.faqs?.length
+      ? [generateNewsArticleSchema(article), generatePlaybookFaqSchema(article.faqs)]
+      : generateNewsArticleSchema(article),
   }));
 
   return [
