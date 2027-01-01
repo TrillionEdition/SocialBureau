@@ -136,6 +136,11 @@ export function generateArticleSchema(post = {}) {
 export function generateNewsArticleSchema(article = {}) {
   if (!article?.slug) return null;
   const url = `${SITE_URL}/news/${article.slug}`;
+  const publisherName = article.publisher || 'SocialBureau';
+  const publisherLogo = {
+    '@type': 'ImageObject',
+    url: PUBLISHER_LOGO,
+  };
   return clean({
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
@@ -147,15 +152,13 @@ export function generateNewsArticleSchema(article = {}) {
       '@type': 'Organization',
       name: article.author || 'SocialBureau Editorial',
       url: SITE_URL,
+      logo: publisherLogo,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'SocialBureau',
+      name: publisherName,
       url: SITE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: PUBLISHER_LOGO,
-      },
+      logo: publisherLogo,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -163,6 +166,7 @@ export function generateNewsArticleSchema(article = {}) {
     },
     image: article.image ? [article.image] : [`${SITE_URL}/og/news/${article.slug}.png`],
     articleSection: article.category,
+    keywords: Array.isArray(article.keywords) ? article.keywords.join(', ') : article.keywords,
     inLanguage: 'en',
     isAccessibleForFree: true,
     url,
