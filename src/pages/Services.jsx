@@ -31,6 +31,27 @@ function CheckIcon() {
   );
 }
 
+function RazorpayPaymentButton({ buttonId }) {
+  const [container, setContainer] = useState(null);
+
+  useEffect(() => {
+    if (!container) return;
+
+    container.replaceChildren();
+    const form = document.createElement("form");
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/payment-button.js";
+    script.dataset.payment_button_id = buttonId;
+    script.async = true;
+    form.appendChild(script);
+    container.appendChild(form);
+
+    return () => container.replaceChildren();
+  }, [buttonId, container]);
+
+  return <div ref={setContainer} className="flex min-h-[50px] items-center justify-center" />;
+}
+
 export default function Services() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState("");
@@ -60,6 +81,8 @@ export default function Services() {
   const updateField = (field, value) => {
     setForm((current) => ({ ...current, [field]: value }));
   };
+
+  
 
   const choosePack = (pack, billingId) => {
     const nextBilling = billingId || pack.billingOptions[0].id;
@@ -215,18 +238,22 @@ export default function Services() {
               </ul>
               <div className="mt-auto flex flex-col gap-2 pt-6">
                 {pack.billingOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => choosePack(pack, option.id)}
-                    className={`flex h-[50px] items-center justify-center rounded-full text-[15.5px] font-bold ${
-                      pack.popular && option.id === pack.billingOptions[0].id
-                        ? "bg-[#E8001A] text-white"
-                        : "bg-[#0A0A0A] text-white"
-                    }`}
-                  >
-                    Order Now{pack.billingOptions.length > 1 ? ` · ${option.label}` : ""}
-                  </button>
+                  option.paymentButtonId ? (
+                    <RazorpayPaymentButton key={option.id} buttonId={option.paymentButtonId} />
+                  ) : (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => choosePack(pack, option.id)}
+                      className={`flex h-[50px] items-center justify-center rounded-full text-[15.5px] font-bold ${
+                        pack.popular && option.id === pack.billingOptions[0].id
+                          ? "bg-[#E8001A] text-white"
+                          : "bg-[#0A0A0A] text-white"
+                      }`}
+                    >
+                      Order Now{pack.billingOptions.length > 1 ? ` · ${option.label}` : ""}
+                    </button>
+                  )
                 ))}
               </div>
             </article>

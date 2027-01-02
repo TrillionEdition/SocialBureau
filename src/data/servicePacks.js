@@ -19,7 +19,13 @@ export const SERVICE_PACKS = [
     popular: false,
     paymentLinkEnv: "VITE_RAZORPAY_LINK_SEO_AUDIT",
     billingOptions: [
-      { id: "one-time", label: "One-time · ₹7,999", amountInr: 7999, paymentLinkEnv: "VITE_RAZORPAY_LINK_SEO_AUDIT" },
+      {
+        id: "one-time",
+        label: "One-time · ₹7,999",
+        amountInr: 7999,
+        paymentLinkEnv: "VITE_RAZORPAY_LINK_SEO_AUDIT",
+        paymentButtonId: "pl_UJOKQWaIpRwSys",
+      },
     ],
   },
   {
@@ -75,6 +81,7 @@ export const SERVICE_PACKS = [
         label: "One-time · ₹9,999",
         amountInr: 9999,
         paymentLinkEnv: "VITE_RAZORPAY_LINK_AD_TEARDOWN",
+        paymentButtonId: "pl_UJOP3IS0Esnex1",
       },
       {
         id: "monthly",
