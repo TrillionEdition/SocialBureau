@@ -99,6 +99,12 @@ export const STATIC_ROUTE_META = [
     "Stay updated with the latest marketing insights, trends, and strategies from SocialBureau. Your go-to source for digital marketing knowledge.",
   ),
   page(
+    "/blogs",
+    "SocialBureau Blog | Marketing Intelligence Journal",
+    "Stay updated with the latest marketing insights, trends, and strategies from SocialBureau. Your go-to source for digital marketing knowledge.",
+    { canonical: absoluteUrl("/blog") },
+  ),
+  page(
     "/team",
     "Meet the SocialBureau Team | Kochi Marketing Agency",
     "Meet the SocialBureau team in Kochi, Kerala — marketers, developers, and strategists behind API marketing, performance campaigns, and digital products.",
