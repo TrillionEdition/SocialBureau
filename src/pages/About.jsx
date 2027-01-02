@@ -59,46 +59,6 @@ export const About = () => {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  // Lenis smooth scroll — initialised here so it covers the entire About page
-  useEffect(() => {
-    let lenis;
-    let raf;
-
-    const initLenis = async () => {
-      try {
-        const LenisModule = await import("lenis");
-        const Lenis = LenisModule.default || LenisModule;
-
-        lenis = new Lenis({
-          duration: 1.2, // scroll easing duration (seconds)
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo ease
-          orientation: "vertical",
-          gestureOrientation: "vertical",
-          smoothWheel: true, // smooth on desktop mousewheel
-          smoothTouch: true, // smooth on mobile touch — KEY for no lag
-          touchMultiplier: 1.5, // natural-feeling touch speed
-          infinite: false,
-        });
-
-        const loop = (time) => {
-          lenis.raf(time);
-          raf = requestAnimationFrame(loop);
-        };
-        raf = requestAnimationFrame(loop);
-      } catch (e) {
-        // Lenis not installed — fall back to native smooth scroll
-        document.documentElement.style.scrollBehavior = "smooth";
-      }
-    };
-
-    initLenis();
-
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      if (lenis) lenis.destroy();
-    };
-  }, []);
-
   return (
     <div style={{ fontFamily: "'Inter', sans-serif", overflowX: "clip" }}>
       <style>{`

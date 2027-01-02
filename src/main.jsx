@@ -33,8 +33,10 @@ axios.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       // Clear localStorage credentials
       localStorage.removeItem("userData");
+      localStorage.removeItem("user");
       localStorage.removeItem("token");
       setCsrfToken(null);
+      window.dispatchEvent(new Event("authChange"));
       
       // Determine redirection path
       const currentPath = window.location.pathname + window.location.search;

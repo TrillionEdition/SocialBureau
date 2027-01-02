@@ -4,35 +4,94 @@ import { Menu, X, ChevronRight, User, FileText, BarChart3 } from "lucide-react";
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import Logout from "./Logout";
+import { BASE_URL } from "@/utils/urls";
+import { setCsrfToken } from "@/utils/adminCsrf";
 
 const useAuth = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isPartnership, setIsPartnership] = useState(false);
-  const [isEmployee, setIsEmployee] = useState(false);
 
   useEffect(() => {
-    const checkAuth = () => {
-      const rawData =
-        localStorage.getItem("userData") || localStorage.getItem("user");
-      const userData = rawData ? JSON.parse(rawData) : null;
-      setIsLoggedIn(!!userData);
-      setIsAdmin(userData?.role?.toLowerCase() === "admin");
-      setIsPartnership(userData?.role?.toLowerCase() === "partnership" || userData?.role?.toLowerCase() === "partner");
-      setIsEmployee(userData?.isEmployee === true);
+    let active = true;
+    let requestId = 0;
+    let controller;
+
+    const resetAuth = () => {
+      setIsLoggedIn(false);
+      setIsAdmin(false);
+      setIsPartnership(false);
+    };
+
+    const checkAuth = async () => {
+      const currentRequest = ++requestId;
+      controller?.abort();
+      const rawData = localStorage.getItem("userData") || localStorage.getItem("user");
+      if (!rawData) {
+        resetAuth();
+        return;
+      }
+
+      const token = localStorage.getItem("token");
+      controller = new AbortController();
+      try {
+        const response = await fetch(`${BASE_URL}/user/session`, {
+          credentials: "include",
+          cache: "no-store",
+          signal: controller.signal,
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+        if (!active || currentRequest !== requestId) return;
+        if (response.status === 401) {
+          localStorage.removeItem("userData");
+          localStorage.removeItem("user");
+          localStorage.removeItem("token");
+          setCsrfToken(null);
+          resetAuth();
+          window.dispatchEvent(new Event("authChange"));
+          return;
+        }
+        if (!response.ok) throw new Error(`Session check failed (${response.status})`);
+        const { user } = await response.json();
+        if (!active || currentRequest !== requestId) return;
+        if (!user?.id || typeof user.role !== "string") {
+          throw new Error("Session check returned an invalid user");
+        }
+        const role = user.role.toLowerCase();
+        setIsLoggedIn(true);
+        setIsAdmin(role === "admin");
+        setIsPartnership(role === "partnership" || role === "partner");
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Unable to verify the current session:", error);
+        }
+      }
+    };
+
+    const checkWhenVisible = () => {
+      if (document.visibilityState === "visible") checkAuth();
     };
 
     checkAuth();
     window.addEventListener("storage", checkAuth);
     window.addEventListener("authChange", checkAuth);
+    window.addEventListener("focus", checkAuth);
+    document.addEventListener("visibilitychange", checkWhenVisible);
+    const interval = window.setInterval(checkWhenVisible, 60_000);
 
     return () => {
+      active = false;
+      requestId++;
+      controller?.abort();
       window.removeEventListener("storage", checkAuth);
       window.removeEventListener("authChange", checkAuth);
+      window.removeEventListener("focus", checkAuth);
+      document.removeEventListener("visibilitychange", checkWhenVisible);
+      window.clearInterval(interval);
     };
   }, []);
 
-  return { isLoggedIn, isAdmin, isPartnership, isEmployee };
+  return { isLoggedIn, isAdmin, isPartnership };
 };
 
 // Color scheme for category cards
@@ -58,7 +117,7 @@ export default function Navbar() {
   const [expandedMobileCategory, setExpandedMobileCategory] = useState(null);
    const navigate = useNavigate();
   const location = useLocation();
-  const { isLoggedIn, isAdmin, isPartnership, isEmployee } = useAuth();
+  const { isLoggedIn, isAdmin, isPartnership } = useAuth();
   const [lastScrollY, setLastScrollY] = useState(0); 
   const isTeamPage = location.pathname.startsWith('/team');
 
@@ -355,12 +414,12 @@ export default function Navbar() {
       <motion.nav
         onMouseLeave={() => setActiveDropdown(null)}
         initial={{ y: 0 }}
-        animate={{ y: visible ? 0 : -60 }}
+        animate={{ y: visible ? 0 : -72 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className={`fixed top-0 left-0 right-0 z-[1000] backdrop-blur-xl transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-[1000] border-b backdrop-blur-xl transition-all duration-500 ${
           isGoldTheme 
-            ? "bg-[#050608]/55 shadow-[0_4px_30px_rgba(0,0,0,0.75)]" 
-            : "bg-[#161617]/80 border-b border-white/5"
+            ? "border-[#ECD292]/10 bg-[#0B0B0D]/85 shadow-[0_8px_24px_rgba(0,0,0,0.16)]" 
+            : "border-white/10 bg-[#161617]/90 shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
         }`}
       >
         {/* Moving golden border at the bottom (thin) */}
@@ -390,13 +449,13 @@ export default function Navbar() {
           )}
         </AnimatePresence>
         {/* Top Bar */}
-        <div className="w-full px-4 flex items-center h-12">
+        <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center px-4 sm:px-6">
           {/* Desktop Nav - centered with logo */}
           <div className="hidden md:flex items-center justify-center flex-1 min-w-0">
             <a
               style={{ fontFamily: "MyFont, sans-serif" }}
               href="/"
-              className="text-white text-[17px] font-bold tracking-tight shrink-0 mr-10"
+              className="mr-6 shrink-0 text-[17px] font-bold tracking-tight text-white lg:mr-10"
             >
               <img src="/assets/logo.webp" className="h-7 w-40" alt="SocialBureau"/>
             </a>
@@ -410,7 +469,7 @@ export default function Navbar() {
               >
                 <motion.button
                   onClick={() => handleNavClick(item.href || "#")}
-                  className="relative h-6 overflow-hidden text-[11px] font-normal px-2 py-1 antialiased tracking-normal whitespace-nowrap cursor-pointer"
+                  className="relative h-6 cursor-pointer overflow-hidden whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-medium tracking-normal antialiased transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                   whileHover="hover"
                   initial="rest"
                 >
@@ -485,7 +544,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute right-0 top-full mt-2 bg-[#262627]/95 backdrop-blur-xl border border-white/10 rounded-lg overflow-hidden min-w-[180px] z-50"
+                      className="absolute right-0 top-full z-50 mt-2 min-w-[180px] overflow-hidden rounded-xl border border-white/10 bg-[#202023]/95 shadow-[0_16px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl"
                       onMouseEnter={() => setActiveDropdown("userMenu")}
                       onMouseLeave={() => setActiveDropdown(null)}
                     >
@@ -622,12 +681,12 @@ export default function Navbar() {
             href="/"
             className="md:hidden text-white text-[17px] font-bold tracking-tight shrink-0"
           >
-            <img src="/assets/logo.webp" className="h-7 w-40" />
+            <img src="/assets/logo.webp" className="h-7 w-40" alt="SocialBureau" />
           </a>
 
           {/* Mobile Toggle */}
           <button
-            className={`md:hidden p-2 ml-auto transition-colors duration-300 ${
+            className={`ml-auto rounded-lg p-2 transition-colors duration-300 hover:bg-white/10 md:hidden ${
               isGoldTheme ? 'text-[#ffd700]' : 'text-white'
             }`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -646,11 +705,11 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="hidden md:block border-t border-white/10 bg-[#0a0a0a]/95 backdrop-blur-xl"
+              className="hidden border-t border-white/10 bg-[#111113]/95 shadow-[0_20px_40px_rgba(0,0,0,0.2)] backdrop-blur-xl md:block"
             >
-              <div className="max-w-7xl mx-auto px-8 py-16">
+              <div className="mx-auto max-w-7xl px-8 py-12">
                 {/* Section Title */}
-                <div className="mb-12">
+                <div className="mb-10">
                   <h3 className="text-xl font-bold text-white tracking-widest uppercase">
                     {activeDropdown === "Services"
                       ? "API MARKETING"
@@ -739,7 +798,7 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 z-50 bg-[#000000ea] flex flex-col pt-16 px-6 pb-8 overflow-y-auto md:hidden"
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#111113]/95 px-6 pb-8 pt-16 backdrop-blur-xl md:hidden"
           >
             <button
               className="absolute top-4 right-4 text-white p-2"

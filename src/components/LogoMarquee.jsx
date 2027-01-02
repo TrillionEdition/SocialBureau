@@ -137,73 +137,45 @@ const LOGOS = [
 ];
 
 export default function LogoMarquee() {
-  const items = [...LOGOS, ...LOGOS];
+  return (
+    <section
+      aria-label="Advertising platforms and media networks"
+      className="relative w-full overflow-hidden border-y border-[#E8E8ED] bg-[#F7F7F8] py-7 sm:py-9"
+    >
+      <style>{`
+        @keyframes logo-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
 
- const firstRow = items.slice(0, Math.ceil(items.length / 2));
-const secondRow = items.slice(Math.ceil(items.length / 2));
+        .logo-marquee-track {
+          animation: logo-marquee 50s linear infinite;
+        }
 
-return (
-  <div className="relative w-full overflow-hidden bg-white py-6">
-    <style>{`
-      @keyframes marquee-left {
-        from { transform: translateX(0); }
-        to { transform: translateX(-50%); }
-      }
+        .logo-marquee-viewport:hover .logo-marquee-track {
+          animation-play-state: paused;
+        }
+      `}</style>
 
-      @keyframes marquee-right {
-        from { transform: translateX(-50%); }
-        to { transform: translateX(0); }
-      }
-
-      .marquee-left {
-        animation: marquee-left 50s linear infinite;
-      }
-
-      .marquee-right {
-        animation: marquee-right 50s linear infinite;
-      }
-    `}</style>
-
-    <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent" />
-    <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent" />
-
-    <div className="space-y-6">
-      {/* Row 1 */}
-      <div className="overflow-hidden">
-        <div className="marquee-left flex w-max items-center gap-12">
-          {[...firstRow, ...firstRow].map((logo, i) => (
+      <div className="logo-marquee-viewport relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F7F7F8] to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F7F7F8] to-transparent sm:w-24" />
+        <div className="logo-marquee-track flex w-max items-center gap-3 sm:gap-4">
+          {[...LOGOS, ...LOGOS].map((logo, i) => (
             <div
-              key={`top-${i}`}
-              className="flex h-14 shrink-0 items-center justify-center rounded-xl p-3"
+              key={`${logo.name}-${i}`}
+              aria-hidden={i >= LOGOS.length}
+              className="flex h-12 w-28 shrink-0 items-center justify-center rounded-xl border border-[#E8E8ED] bg-white px-3 shadow-[0_4px_16px_rgba(10,10,10,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-[#D2D2D7] hover:shadow-[0_8px_24px_rgba(10,10,10,0.08)] sm:h-14 sm:w-32"
             >
               <img
                 src={logo.src}
-                alt={logo.name}
-                className="max-h-full max-w-full"
+                alt={i < LOGOS.length ? logo.name : ""}
+                className="h-7 w-full object-contain sm:h-8"
               />
             </div>
           ))}
         </div>
       </div>
-
-      {/* Row 2 */}
-      <div className="overflow-hidden">
-        <div className="marquee-right flex w-max items-center gap-12">
-          {[...secondRow, ...secondRow].map((logo, i) => (
-            <div
-              key={`bottom-${i}`}
-              className="flex h-14 shrink-0 items-center justify-center rounded-xl p-3"
-            >
-              <img
-                src={logo.src}
-                alt={logo.name}
-                className="max-h-full max-w-full"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </div>
-);
+    </section>
+  );
 }

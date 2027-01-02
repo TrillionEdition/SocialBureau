@@ -1,7 +1,7 @@
 import React, { useEffect, lazy, Suspense } from "react";
 import "./App.css";
 import { BrowserRouter, Route, Routes, useLocation, Link, Navigate } from "react-router-dom";
-import { ReactLenis } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import CheriyanPage from "./pages/Partnerships/cheriyan";
 import "@fortawesome/fontawesome-free/css/all.min.css";
@@ -322,12 +322,11 @@ function ConditionalChatbot() {
 }
 
 const lenisOptions = {
-  duration: 1.2,
+  duration: 1.05,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  smoothTouch: true,
-  touchMultiplier: 1.5,
-  lerp: 0.1,
+  smoothWheel: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  syncTouch: false,
+  allowNestedScroll: true,
   infinite: false,
   prevent: (node) => {
     let current = node;
@@ -345,9 +344,27 @@ const lenisOptions = {
   }
 };
 
+function ScrollMotionPreference() {
+  const lenis = useLenis();
 
+  useEffect(() => {
+    if (!lenis) return;
 
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      lenis.options.smoothWheel = !preference.matches;
+      if (preference.matches && !lenis.isStopped) {
+        lenis.scrollTo(lenis.actualScroll, { immediate: true });
+      }
+    };
 
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, [lenis]);
+
+  return null;
+}
 
 function App() {
   /* TREASURE HUNT DISABLED
@@ -441,6 +458,7 @@ function App() {
 
   return (
     <ReactLenis root options={lenisOptions}>
+      <ScrollMotionPreference />
       <BrowserRouter>
         <ToastContainer
           position="top-right"
