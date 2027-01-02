@@ -27,7 +27,7 @@ export default function Seo({
 }) {
   const resolvedCanonicalUrl = normalizeAbsoluteUrl(canonicalUrl || url || "/");
   const resolvedPageUrl = normalizeAbsoluteUrl(url || canonicalUrl || "/");
-  const resolvedImageUrl = normalizeAbsoluteUrl(image || "/assets/socialbureau.png");
+  const resolvedImageUrl = normalizeAbsoluteUrl(image || "/og-image.png");
   const robotsContent = noindex ? "noindex, nofollow" : robots;
 
   return (

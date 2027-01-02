@@ -483,6 +483,7 @@ function App() {
             <Route path="/ai-studio" element={<Solutions />} />
             <Route path="/ai-studio/:toolUrl" element={<Solutions />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blogs" element={<Navigate to="/blog" replace />} />
             <Route path="/clickup" element={<Clickup />} />
             <Route
               path="/blog/submit"

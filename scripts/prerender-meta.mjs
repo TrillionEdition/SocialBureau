@@ -14,24 +14,34 @@ import {
   generateServicesPageSchema,
 } from "../src/utils/schema.js";
 import { PLAYBOOK_2027, PLAYBOOK_FAQS } from "../src/data/playbook2027.js";
-import { ADSENSE_SCRIPT_SRC, SITE_URL, absoluteUrl } from "../src/seo/site.js";
+import {
+  ADSENSE_SCRIPT_SRC,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  SITE_LOCALE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from "../src/seo/site.js";
 import { NEWS_INDEX_OG_IMAGE } from "../src/seo/newsOg.js";
+import { PRERENDER_STYLE, escapeHtml, loadToolSeo, renderRouteBody } from "./prerender-html.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, "..");
 const DIST_DIR = path.resolve(__dirname, "../dist");
 const BLOG_API = (process.env.PRERENDER_BLOG_API || "https://api.socialbureau.in/socialbureau/blog").replace(/\/$/, "");
-
-function escapeHtml(value = "") {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function upsertTag(html, pattern, replacement) {
   if (pattern.test(html)) return html.replace(pattern, replacement);
   return html.replace("</head>", `  ${replacement}\n</head>`);
+}
+
+function stripSocialTags(html) {
+  return html.replace(
+    /<meta\s+[^>]*(?:property|name)=["'](?:og:[^"']+|twitter:[^"']+)["'][^>]*>\s*/gi,
+    "",
+  );
 }
 
 function stripAdSense(html) {
@@ -56,7 +66,90 @@ function injectJsonLd(html, data) {
   return html.replace("</head>", `${tags}\n</head>`);
 }
 
-function applyMeta(html, meta) {
+function localImagePath(imageUrl) {
+  if (!imageUrl) return null;
+  try {
+    const url = new URL(imageUrl, SITE_URL);
+    if (url.origin !== SITE_URL) return null;
+    return url.pathname;
+  } catch {
+    return imageUrl.startsWith("/") ? imageUrl : null;
+  }
+}
+
+function resolveOgImage(meta) {
+  const localPath = localImagePath(meta.image);
+  if (localPath && (localPath.startsWith("/og/") || localPath === "/og-image.png")) {
+    return {
+      image: `${SITE_URL}${localPath}`,
+      width: DEFAULT_OG_IMAGE_WIDTH,
+      height: DEFAULT_OG_IMAGE_HEIGHT,
+    };
+  }
+  if (meta.path === "/news") {
+    return {
+      image: NEWS_INDEX_OG_IMAGE,
+      width: DEFAULT_OG_IMAGE_WIDTH,
+      height: DEFAULT_OG_IMAGE_HEIGHT,
+    };
+  }
+  if (meta.path?.startsWith("/news/")) {
+    const slug = meta.path.slice("/news/".length);
+    return {
+      image: `${SITE_URL}/og/news/${slug}.png`,
+      width: DEFAULT_OG_IMAGE_WIDTH,
+      height: DEFAULT_OG_IMAGE_HEIGHT,
+    };
+  }
+  return {
+    image: DEFAULT_OG_IMAGE,
+    width: DEFAULT_OG_IMAGE_WIDTH,
+    height: DEFAULT_OG_IMAGE_HEIGHT,
+  };
+}
+
+function resolveOgType(meta) {
+  if (meta.ogType) return meta.ogType;
+  if (meta.path?.startsWith("/news/") || meta.path?.startsWith("/blogs/")) return "article";
+  return "website";
+}
+
+function socialTags(meta) {
+  const og = resolveOgImage(meta);
+  const type = resolveOgType(meta);
+  const title = escapeHtml(meta.title);
+  const description = escapeHtml(meta.description);
+  const url = escapeHtml(meta.canonical);
+  const image = escapeHtml(og.image);
+  const imageAlt = escapeHtml(meta.imageAlt || meta.title);
+  return [
+    `<meta property="og:site_name" content="${escapeHtml(meta.siteName || SITE_NAME)}" />`,
+    `<meta property="og:locale" content="${SITE_LOCALE}" />`,
+    `<meta property="og:type" content="${escapeHtml(type)}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:width" content="${og.width}" />`,
+    `<meta property="og:image:height" content="${og.height}" />`,
+    `<meta property="og:image:alt" content="${imageAlt}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+  ]
+    .map((tag) => `  ${tag}`)
+    .join("\n");
+}
+
+function injectRoot(html, bodyHtml) {
+  if (/<div id="root"><\/div>/.test(html)) {
+    return html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+  }
+  return html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${bodyHtml}</div>`);
+}
+
+function applyMeta(html, meta, bodyHtml) {
   let next = html;
   next = upsertTag(next, /<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
   next = upsertTag(
@@ -69,68 +162,12 @@ function applyMeta(html, meta) {
     /<link\s+rel=["']canonical["'][^>]*>/i,
     `<link rel="canonical" href="${escapeHtml(meta.canonical)}" />`,
   );
-  next = upsertTag(
-    next,
-    /<meta\s+property=["']og:site_name["'][^>]*>/i,
-    `<meta property="og:site_name" content="${escapeHtml(meta.siteName || "SocialBureau")}" />`,
-  );
-  next = upsertTag(
-    next,
-    /<meta\s+property=["']og:title["'][^>]*>/i,
-    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
-  );
-  next = upsertTag(
-    next,
-    /<meta\s+property=["']og:description["'][^>]*>/i,
-    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
-  );
-  next = upsertTag(
-    next,
-    /<meta\s+property=["']og:url["'][^>]*>/i,
-    `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />`,
-  );
-  next = upsertTag(
-    next,
-    /<meta\s+name=["']twitter:card["'][^>]*>/i,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-  );
-  next = upsertTag(
-    next,
-    /<meta\s+name=["']twitter:title["'][^>]*>/i,
-    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
-  );
-  next = upsertTag(
-    next,
-    /<meta\s+name=["']twitter:description["'][^>]*>/i,
-    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
-  );
 
-  if (meta.ogType) {
-    next = upsertTag(
-      next,
-      /<meta\s+property=["']og:type["'][^>]*>/i,
-      `<meta property="og:type" content="${escapeHtml(meta.ogType)}" />`,
-    );
-  }
+  next = stripSocialTags(next);
+  next = next.replace("</head>", `${socialTags(meta)}\n</head>`);
 
-  if (meta.image) {
-    next = upsertTag(
-      next,
-      /<meta\s+property=["']og:image["'][^>]*>/i,
-      `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
-    );
-    next = upsertTag(
-      next,
-      /<meta\s+name=["']twitter:image["'][^>]*>/i,
-      `<meta name="twitter:image" content="${escapeHtml(meta.image)}" />`,
-    );
-    if (meta.imageAlt) {
-      next = upsertTag(
-        next,
-        /<meta\s+property=["']og:image:alt["'][^>]*>/i,
-        `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}" />`,
-      );
-    }
+  if (!next.includes('id="sb-prerender-style"')) {
+    next = next.replace("</head>", `  ${PRERENDER_STYLE}\n</head>`);
   }
 
   if (meta.robots) {
@@ -151,6 +188,7 @@ function applyMeta(html, meta) {
 
   next = injectJsonLd(next, meta.jsonLd);
   next = meta.adsense === false ? stripAdSense(next) : ensureAdSense(next);
+  next = injectRoot(next, bodyHtml);
   return next;
 }
 
@@ -201,6 +239,11 @@ function blogShellMeta(post) {
     canonical: absoluteUrl(`/blogs/${merged.slug}`),
     noindex: false,
     adsense: true,
+    ogType: "article",
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: seo.title,
+    siteName: SITE_NAME,
+    post: merged,
     jsonLd: override
       ? generateArticleSchema({
           ...merged,
@@ -228,7 +271,13 @@ async function loadBlogMeta() {
         return blogShellMeta(post);
       }
     });
-    return [...detailed.filter(Boolean), ...overrideFallbacks];
+    const merged = [...detailed.filter(Boolean), ...overrideFallbacks];
+    const seen = new Set();
+    return merged.filter((entry) => {
+      if (seen.has(entry.path)) return false;
+      seen.add(entry.path);
+      return true;
+    });
   } catch (error) {
     console.warn("prerender-meta: blog fetch failed, continuing with static routes only.", error.message);
     return overrideFallbacks;
@@ -289,22 +338,35 @@ function extraStaticMeta() {
       adsense: true,
       jsonLd: generateServicesPageSchema(SERVICE_PACKS),
     },
+    {
+      path: "/blogs",
+      title: "SocialBureau Blog | Marketing Intelligence Journal",
+      description:
+        "Stay updated with the latest marketing insights, trends, and strategies from SocialBureau. Your go-to source for digital marketing knowledge.",
+      canonical: absoluteUrl("/blog"),
+      adsense: true,
+    },
     ...newsArticleMeta,
   ];
 }
 
 async function main() {
   const template = await readFile(path.join(DIST_DIR, "index.html"), "utf8");
-  const routes = [...extraStaticMeta(), ...getAllStaticRouteMeta(), ...(await loadBlogMeta())];
+  const toolSeo = await loadToolSeo(ROOT_DIR);
+  const blogMeta = await loadBlogMeta();
+  const blogPosts = blogMeta.map((entry) => entry.post).filter(Boolean);
+  const routes = [...extraStaticMeta(), ...getAllStaticRouteMeta(), ...blogMeta];
   const seen = new Set();
 
   for (const meta of routes) {
     if (!meta?.path || seen.has(meta.path)) continue;
     seen.add(meta.path);
-    const html = applyMeta(template, {
+    const resolved = {
       ...meta,
       canonical: meta.canonical || absoluteUrl(meta.path),
-    });
+      image: meta.image || resolveOgImage(meta).image,
+    };
+    const html = applyMeta(template, resolved, renderRouteBody(resolved, { toolSeo, blogPosts }));
     await writeRouteHtml(meta.path, html);
   }
 
