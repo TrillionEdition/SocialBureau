@@ -532,6 +532,6 @@ export function renderRouteBody(meta, { toolSeo, blogPosts } = {}) {
 }
 
 export const PRERENDER_STYLE = `<style id="sb-prerender-style">
-  .sb-prerender{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+  .sb-prerender{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;z-index:-1!important;clip:auto;clip-path:none;border:0}
 </style>
-<noscript><style>.sb-prerender{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;padding:24px;color:#f5f5f7;background:#000;font-family:Inter,system-ui,sans-serif;line-height:1.6} .sb-prerender a{color:#E8001A}</style></noscript>`;
+<noscript><style>.sb-prerender{position:static!important;inset:auto!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;opacity:1!important;pointer-events:auto!important;z-index:auto!important;clip:auto;clip-path:none;white-space:normal;padding:24px!important;color:#f5f5f7;background:#000;font-family:Inter,system-ui,sans-serif;line-height:1.6} .sb-prerender a{color:#E8001A}</style></noscript>`;
